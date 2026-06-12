@@ -1,0 +1,169 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/__tests__/dca.test.ts",
+      "type": "file",
+      "name": "dca.test.ts",
+      "filePath": "src/__tests__/dca.test.ts",
+      "summary": "Test suite for the DCA plans renderer, verifying plan rendering with symbols/amounts, P&L color highlighting, next run dates, and alternative field name handling.",
+      "tags": [
+        "test",
+        "dca",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/styles.test.ts",
+      "type": "file",
+      "name": "styles.test.ts",
+      "filePath": "src/__tests__/styles.test.ts",
+      "summary": "Test suite for the shared styles module, verifying that htmlPage produces complete HTML documents with correct title, body content, and embedded CSS.",
+      "tags": [
+        "test",
+        "styles",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/dca.ts",
+      "type": "file",
+      "name": "dca.ts",
+      "filePath": "src/ui/dca.ts",
+      "summary": "Renders Dollar-Cost Averaging plan data as styled HTML cards, showing symbol, frequency, status, invested amount, current value, and P&L with color-coded indicators.",
+      "tags": [
+        "ui-rendering",
+        "service",
+        "dca"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/styles.ts",
+      "type": "file",
+      "name": "styles.ts",
+      "filePath": "src/ui/styles.ts",
+      "summary": "Defines shared CSS styles (dark theme with card, grid, badge, and button components) and the htmlPage wrapper function used by all UI renderers to produce complete HTML documents.",
+      "tags": [
+        "utility",
+        "styles",
+        "shared"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "function",
+      "name": "renderDcaPlans",
+      "filePath": "src/ui/dca.ts",
+      "lineRange": [
+        4,
+        62
+      ],
+      "summary": "Renders an array of DCA plan objects into styled HTML cards displaying symbol, frequency, status, investment amounts, and P&L with green/red color coding.",
+      "tags": [
+        "ui-rendering",
+        "dca",
+        "exported"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/styles.ts:htmlPage",
+      "type": "function",
+      "name": "htmlPage",
+      "filePath": "src/ui/styles.ts",
+      "lineRange": [
+        112,
+        123
+      ],
+      "summary": "Wraps a body HTML fragment into a complete HTML document with the shared STYLES CSS embedded and the given title.",
+      "tags": [
+        "utility",
+        "template",
+        "exported"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/__tests__/dca.test.ts",
+      "target": "file:src/ui/dca.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/__tests__/styles.test.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/dca.ts:renderDcaPlans",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/__tests__/dca.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "file:src/__tests__/styles.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

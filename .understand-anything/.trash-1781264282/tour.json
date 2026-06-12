@@ -1,0 +1,77 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "The README introduces this project as an MCP proxy server that wraps the Longbridge OpenAPI MCP server and transforms its plain JSON responses into rich, interactive HTML dashboards. It runs on Express at http://localhost:3456 and follows the MCP-UI specification. Start here to understand the project's purpose, architecture diagram, and how the proxy pattern works before diving into code.",
+    "nodeIds": ["document:README.md"]
+  },
+  {
+    "order": 2,
+    "title": "Application Entry Point",
+    "description": "The main entry point bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session client management. This file is the runtime spine of the application -- it loads configuration, creates the Longbridge MCP client, and registers all tools. Understanding this file shows you how the entire proxy pipeline flows from HTTP request to MCP tool invocation.",
+    "nodeIds": ["file:src/index.ts"],
+    "languageLesson": "The MCP (Model Context Protocol) Streamable HTTP transport allows servers to expose tools over standard HTTP POST endpoints, making them consumable by any MCP-compatible client. Each session gets its own client instance for isolation."
+  },
+  {
+    "order": 3,
+    "title": "Configuration and Environment",
+    "description": "The config module loads all runtime settings from environment variables -- port number, Longbridge MCP URL, authentication token, and log level. It also provides a .env.example template documenting the four required variables. Together these files define the contract between the deployment environment and the application, keeping secrets and host-specific values out of the codebase.",
+    "nodeIds": ["file:src/config.ts", "config:.env.example"]
+  },
+  {
+    "order": 4,
+    "title": "Longbridge MCP Client",
+    "description": "The LongbridgeClient wraps the upstream Longbridge MCP server connection using Streamable HTTP with Bearer token authentication. It provides methods that proxy tool calls to the real Longbridge API and return raw JSON responses. This is the data layer -- every piece of market, portfolio, and order data flows through this client before reaching the UI renderers.",
+    "nodeIds": ["file:src/longbridge-client.ts"]
+  },
+  {
+    "order": 5,
+    "title": "Tool Registration Hub",
+    "description": "The tool registration module is the central wiring point of the entire application (highest fan-out at 8 imports). It imports the LongbridgeClient and all seven UI renderer modules, then defines each MCP tool by pairing a Longbridge API call with its corresponding HTML renderer. This is where the proxy pattern becomes concrete -- each tool fetches data from Longbridge and wraps it in an interactive dashboard before returning it to the client.",
+    "nodeIds": ["file:src/tools/register.ts"],
+    "languageLesson": "The fan-out pattern here -- one module importing many others to compose behavior -- is a common orchestration pattern. The register module acts as a dependency injection point, knowing about both the data source (client) and the presentation layer (renderers) without containing business logic itself."
+  },
+  {
+    "order": 6,
+    "title": "Shared UI Utilities and Styles",
+    "description": "These two modules are the foundation layer for all HTML rendering (highest fan-in at 8 dependents each). utils.ts provides seven pure formatting functions for currency, numbers, and percentages, plus HTML helpers for escaping and truncation. styles.ts provides the shared CSS and layout primitives used across every dashboard. Every renderer in the next steps imports both of these modules, making them the vocabulary and visual language of the entire UI layer.",
+    "nodeIds": ["file:src/ui/utils.ts", "file:src/ui/styles.ts"]
+  },
+  {
+    "order": 7,
+    "title": "Chart and Quote Renderers",
+    "description": "The chart renderer produces full HTML pages with interactive candlestick charts for stock symbols, including canvas-based drawing and time period selection. The quotes renderer generates real-time stock quote cards with price/change display and amplification for large moves. Together they demonstrate the core rendering pattern: receive raw JSON from Longbridge, apply formatting from the shared utils, embed styles, and return a self-contained HTML page.",
+    "nodeIds": ["file:src/ui/chart.ts", "file:src/ui/quotes.ts"]
+  },
+  {
+    "order": 8,
+    "title": "Portfolio and Orders Renderers",
+    "description": "The portfolio dashboard renders total value, P&L summary cards, and position tables with color-coded gains and losses. The orders renderer provides order list views with status badges and a new order entry form. These renderers showcase the more complex interactive UIs in the system -- tables with conditional styling, forms with validation feedback, and multi-section layouts built on the shared styles from Step 6.",
+    "nodeIds": ["file:src/ui/portfolio.ts", "file:src/ui/orders.ts"]
+  },
+  {
+    "order": 9,
+    "title": "Options, Market, and DCA Renderers",
+    "description": "The options renderer produces option chain tables with call/put filtering and Greeks display. The market renderer provides market overview dashboards with index tracking and sector filtering. The DCA renderer handles dollar-cost-averaging plan visualizations. These three round out the complete set of seven renderers, each following the same pattern established in Steps 7-8 but specializing in different financial data views.",
+    "nodeIds": ["file:src/ui/options.ts", "file:src/ui/market.ts", "file:src/ui/dca.ts"]
+  },
+  {
+    "order": 10,
+    "title": "Domain Context and Architecture",
+    "description": "CONTEXT.md is the comprehensive domain reference covering MCP protocol concepts, the proxy architecture, and the design decisions behind the codebase. AGENTS.md defines the engineering skills and conventions for working with this project. Together they provide the 'why' behind the 'what' you have seen in the code -- explaining why the proxy pattern was chosen, how MCP-UI transforms responses, and the conventions that guide development.",
+    "nodeIds": ["document:CONTEXT.md", "document:AGENTS.md"]
+  },
+  {
+    "order": 11,
+    "title": "Containerization and Deployment",
+    "description": "The Dockerfile uses a multi-stage build pattern: the builder stage installs npm dependencies and compiles TypeScript to JavaScript, while the runner stage copies only the compiled artifacts into a minimal production image. The .env.example from Step 3 defines the runtime environment variables that must be passed to the container. This keeps the production image small while including everything needed to run the Express server from Step 2.",
+    "nodeIds": ["service:Dockerfile"],
+    "languageLesson": "Multi-stage Docker builds use separate FROM statements for build and runtime. The builder stage has dev dependencies (TypeScript compiler, type definitions) for compilation, while the final stage only includes runtime dependencies, typically reducing image size by 50-80%. Layer ordering also matters -- copying package.json and running npm install before copying source code leverages Docker's layer cache to skip reinstalling unchanged dependencies."
+  },
+  {
+    "order": 12,
+    "title": "Test Suite",
+    "description": "The test suite provides 82 tests across all modules -- one test file per renderer, plus dedicated tests for the shared utils and styles. Each test file is tightly coupled to its corresponding source module (as revealed by the bidirectional tested_by/import clusters), verifying HTML output structure, edge cases in formatting, and conditional rendering logic. These tests demonstrate the project's commitment to correctness in the HTML generation pipeline that runs from the Longbridge client through the renderers.",
+    "nodeIds": ["file:src/__tests__/utils.test.ts", "file:src/__tests__/chart.test.ts", "file:src/__tests__/portfolio.test.ts", "file:src/__tests__/orders.test.ts"]
+  }
+]

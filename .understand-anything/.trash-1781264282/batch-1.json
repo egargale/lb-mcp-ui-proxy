@@ -1,0 +1,298 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/__tests__/chart.test.ts",
+      "type": "file",
+      "name": "chart.test.ts",
+      "filePath": "src/__tests__/chart.test.ts",
+      "summary": "Test suite for the chart view renderer, verifying HTML output structure, symbol/period display, stats conditional rendering, and HTML escaping in the chart heading.",
+      "tags": ["test", "ui-rendering", "chart", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/utils.test.ts",
+      "type": "file",
+      "name": "utils.test.ts",
+      "filePath": "src/__tests__/utils.test.ts",
+      "summary": "Comprehensive test suite covering all seven utility functions: formatCurrency, formatNumber, formatPercent, pnlClass, arrow, truncate, and escapeHtml, with edge cases for null/undefined, string coercion, and special characters.",
+      "tags": ["test", "utility", "formatting", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/chart.ts",
+      "type": "file",
+      "name": "chart.ts",
+      "filePath": "src/ui/chart.ts",
+      "summary": "Renders a full HTML page containing an interactive candlestick chart for a given stock symbol, including canvas-based drawing with volume bars, price grid, and optional stats panel (latest close, period high/low, average volume).",
+      "tags": ["ui-rendering", "chart", "component", "visualization"],
+      "complexity": "complex",
+      "languageNotes": "Uses an inline IIFE script block to perform client-side canvas rendering with 2D context, including responsive resize handling and dynamic price axis formatting."
+    },
+    {
+      "id": "function:src/ui/chart.ts:renderChartView",
+      "type": "function",
+      "name": "renderChartView",
+      "filePath": "src/ui/chart.ts",
+      "lineRange": [19, 194],
+      "summary": "Generates a complete HTML page with a candlestick chart for a given stock symbol and period. Includes inline JavaScript for canvas-based chart rendering with price grid lines, wicks, bodies, volume bars, and x-axis timestamp labels.",
+      "tags": ["ui-rendering", "chart", "visualization", "html-template"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/ui/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "src/ui/utils.ts",
+      "summary": "Shared utility module providing seven pure functions for formatting currency, numbers, and percentages, determining PnL direction, generating arrow indicators, truncating strings, and escaping HTML entities.",
+      "tags": ["utility", "formatting", "shared", "escape"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatCurrency",
+      "type": "function",
+      "name": "formatCurrency",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [6, 18],
+      "summary": "Formats a numeric value as a USD currency string with configurable decimal places, handling string coercion and null/undefined as zero.",
+      "tags": ["utility", "formatting", "currency"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatNumber",
+      "type": "function",
+      "name": "formatNumber",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [20, 23],
+      "summary": "Formats a numeric value with locale-aware thousand separators, coercing strings and defaulting null/undefined to zero.",
+      "tags": ["utility", "formatting", "number"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatPercent",
+      "type": "function",
+      "name": "formatPercent",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [25, 31],
+      "summary": "Formats a numeric value as a percentage string with a leading plus sign for non-negative values and configurable decimal places.",
+      "tags": ["utility", "formatting", "percentage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:pnlClass",
+      "type": "function",
+      "name": "pnlClass",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [33, 36],
+      "summary": "Returns a CSS class name ('up', 'down', or 'neutral') based on whether the numeric value is positive, negative, or zero.",
+      "tags": ["utility", "css-class", "pnl"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:arrow",
+      "type": "function",
+      "name": "arrow",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [38, 41],
+      "summary": "Returns a directional arrow character (up triangle, down triangle, or dash) based on the sign of the numeric value.",
+      "tags": ["utility", "display", "indicator"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:truncate",
+      "type": "function",
+      "name": "truncate",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [43, 45],
+      "summary": "Truncates a string to a maximum length, appending an ellipsis character when shortened.",
+      "tags": ["utility", "string", "truncation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:escapeHtml",
+      "type": "function",
+      "name": "escapeHtml",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [47, 53],
+      "summary": "Escapes HTML special characters (ampersand, angle brackets, double quotes) to prevent XSS in dynamically generated HTML output.",
+      "tags": ["utility", "security", "escaping", "xss-prevention"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/__tests__/chart.test.ts",
+      "target": "file:src/ui/chart.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/__tests__/utils.test.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "function:src/ui/chart.ts:renderChartView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatPercent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:pnlClass",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:arrow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:truncate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatPercent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:pnlClass",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:arrow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:truncate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "function:src/ui/chart.ts:renderChartView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/__tests__/chart.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "file:src/__tests__/utils.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "layer:entry",
+    "name": "Entry & Core",
+    "description": "Server bootstrap, environment configuration, and the Longbridge MCP client that connects the proxy to the upstream MCP server",
+    "nodeIds": [
+      "file:src/index.ts",
+      "file:src/config.ts",
+      "file:src/longbridge-client.ts"
+    ]
+  },
+  {
+    "id": "layer:api",
+    "name": "MCP Tool Registration",
+    "description": "Registers Longbridge MCP tools with the proxy server and wires each tool to its corresponding UI renderer",
+    "nodeIds": [
+      "file:src/tools/register.ts"
+    ]
+  },
+  {
+    "id": "layer:ui",
+    "name": "UI Rendering",
+    "description": "HTML view renderers that transform Longbridge API responses into styled, interactive financial dashboards covering charts, quotes, portfolio, orders, options, DCA plans, and market overview",
+    "nodeIds": [
+      "file:src/ui/chart.ts",
+      "file:src/ui/utils.ts",
+      "file:src/ui/dca.ts",
+      "file:src/ui/styles.ts",
+      "file:src/ui/options.ts",
+      "file:src/ui/orders.ts",
+      "file:src/ui/portfolio.ts",
+      "file:src/ui/quotes.ts",
+      "file:src/ui/market.ts"
+    ]
+  },
+  {
+    "id": "layer:test",
+    "name": "Test Suite",
+    "description": "Vitest test suites covering each UI renderer and shared utility module, validating HTML output structure and formatting logic",
+    "nodeIds": [
+      "file:src/__tests__/chart.test.ts",
+      "file:src/__tests__/utils.test.ts",
+      "file:src/__tests__/dca.test.ts",
+      "file:src/__tests__/styles.test.ts",
+      "file:src/__tests__/options.test.ts",
+      "file:src/__tests__/orders.test.ts",
+      "file:src/__tests__/portfolio.test.ts",
+      "file:src/__tests__/quotes.test.ts",
+      "file:src/__tests__/market.test.ts"
+    ]
+  },
+  {
+    "id": "layer:infrastructure",
+    "name": "Infrastructure & Configuration",
+    "description": "Docker build stages for containerized deployment, TypeScript and Node project configuration, environment variable templates, and tooling settings",
+    "nodeIds": [
+      "service:Dockerfile",
+      "service:Dockerfile:builder",
+      "service:Dockerfile:runner",
+      "config:.env.example",
+      "config:tsconfig.json",
+      "config:package.json",
+      "config:.claude/settings.json",
+      "config:.understand-anything/.understandignore"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Project documentation including README, domain language reference (CONTEXT.md), agent configuration (AGENTS.md), and agent guidance docs for domain conventions, issue tracking, and triage labels",
+    "nodeIds": [
+      "document:README.md",
+      "document:CONTEXT.md",
+      "document:AGENTS.md",
+      "document:docs/agents/domain.md",
+      "document:docs/agents/issue-tracker.md",
+      "document:docs/agents/triage-labels.md"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "projectRoot": "/home/enrico/orca/lb-mcp-ui-proxy",
+  "sourceFilePaths": ["src/index.ts","src/config.ts","src/longbridge-client.ts","src/tools/register.ts","src/ui/chart.ts","src/ui/utils.ts","src/ui/dca.ts","src/ui/styles.ts","src/ui/options.ts","src/ui/orders.ts","src/ui/portfolio.ts","src/ui/quotes.ts","src/ui/market.ts","src/__tests__/chart.test.ts","src/__tests__/utils.test.ts","src/__tests__/dca.test.ts","src/__tests__/styles.test.ts","src/__tests__/options.test.ts","src/__tests__/orders.test.ts","src/__tests__/portfolio.test.ts","src/__tests__/quotes.test.ts","src/__tests__/market.test.ts"],
+  "gitCommitHash": "3c9d24cf0006bbc411d8613786e7e01a77011158"
+}

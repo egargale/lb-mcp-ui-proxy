@@ -1,0 +1,196 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/__tests__/market.test.ts",
+      "type": "file",
+      "name": "market.test.ts",
+      "filePath": "src/__tests__/market.test.ts",
+      "summary": "Test suite for renderMarketOverview covering HTML output, market filtering, index rendering from arrays and nested data, market status cards, empty states, and HTML escaping.",
+      "tags": [
+        "test",
+        "market",
+        "rendering",
+        "vitest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/config.ts",
+      "type": "file",
+      "name": "config.ts",
+      "filePath": "src/config.ts",
+      "summary": "Loads application configuration from environment variables, including port, Longbridge MCP URL, auth token, and log level, with sensible defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/index.ts",
+      "summary": "Main entry point that bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session transport management and tool registration.",
+      "tags": [
+        "entry-point",
+        "server",
+        "mcp",
+        "express"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/longbridge-client.ts",
+      "type": "file",
+      "name": "longbridge-client.ts",
+      "filePath": "src/longbridge-client.ts",
+      "summary": "MCP client wrapper that connects to the Longbridge MCP server over Streamable HTTP with Bearer token auth, providing methods to list tools, call tools, and parse JSON results, plus a static one-shot call helper.",
+      "tags": [
+        "service",
+        "mcp",
+        "api-client",
+        "longbridge"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/config.ts:loadConfig",
+      "type": "function",
+      "name": "loadConfig",
+      "filePath": "src/config.ts",
+      "lineRange": [
+        12,
+        22
+      ],
+      "summary": "Reads environment variables (PORT, LONGBRIDGE_MCP_URL, LONGBRIDGE_TOKEN, LOG_LEVEL) and returns a typed Config object with defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "exported"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/config.ts:getEnv",
+      "type": "function",
+      "name": "getEnv",
+      "filePath": "src/config.ts",
+      "lineRange": [
+        8,
+        10
+      ],
+      "summary": "Helper that reads a process.env key with an optional default value, falling back to an empty string.",
+      "tags": [
+        "utility",
+        "environment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "class",
+      "name": "LongbridgeClient",
+      "filePath": "src/longbridge-client.ts",
+      "lineRange": [
+        13,
+        145
+      ],
+      "summary": "Lightweight MCP client that connects to the Longbridge server over Streamable HTTP with Bearer authentication. Provides connect, listTools, callTool, getTextContent, parseJsonResult, close methods, and a static call() one-shot helper.",
+      "tags": [
+        "service",
+        "mcp",
+        "api-client",
+        "exported"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:getEnv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/longbridge-client.ts",
+      "target": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/longbridge-client.ts",
+      "target": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/__tests__/market.test.ts",
+      "target": "file:src/ui/market.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/tools/register.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "function:src/tools/register.ts:registerTools",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/config.ts:loadConfig",
+      "target": "function:src/config.ts:getEnv",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/market.ts",
+      "target": "file:src/__tests__/market.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

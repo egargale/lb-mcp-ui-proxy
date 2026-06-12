@@ -1,0 +1,97 @@
+{
+  "projectRoot": "/home/enrico/orca/lb-mcp-ui-proxy",
+  "batchFiles": [
+    {
+      "path": ".claude/settings.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 21,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/__tests__/options.test.ts",
+      "language": "typescript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/orders.test.ts",
+      "language": "typescript",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/portfolio.test.ts",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/quote.test.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/options.ts",
+      "language": "typescript",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/orders.ts",
+      "language": "typescript",
+      "sizeLines": 212,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/portfolio.ts",
+      "language": "typescript",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/quote.ts",
+      "language": "typescript",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".claude/settings.json": [],
+    ".understand-anything/.understandignore": [],
+    "src/__tests__/options.test.ts": [
+      "src/ui/options.ts"
+    ],
+    "src/__tests__/orders.test.ts": [
+      "src/ui/orders.ts"
+    ],
+    "src/__tests__/portfolio.test.ts": [
+      "src/ui/portfolio.ts"
+    ],
+    "src/__tests__/quote.test.ts": [
+      "src/ui/quotes.ts"
+    ],
+    "src/ui/options.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/orders.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/portfolio.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/quote.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ]
+  }
+}

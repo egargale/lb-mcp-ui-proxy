@@ -1,0 +1,33 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:.claude/settings.json' has no edges (orphan)",
+    "Node 'config:.understand-anything/.understandignore' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 63,
+    "totalEdges": 118,
+    "totalLayers": 6,
+    "tourSteps": 12,
+    "nodeTypes": {
+      "file": 22,
+      "function": 26,
+      "class": 1,
+      "service": 3,
+      "config": 5,
+      "document": 6
+    },
+    "edgeTypes": {
+      "contains": 29,
+      "exports": 21,
+      "imports": 33,
+      "calls": 10,
+      "tested_by": 9,
+      "depends_on": 3,
+      "deploys": 1,
+      "configures": 1,
+      "documents": 10,
+      "related": 1
+    }
+  }
+}

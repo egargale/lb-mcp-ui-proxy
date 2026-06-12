@@ -1,0 +1,206 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "src/__tests__/market.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 54,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "getEnv",
+          "startLine": 8,
+          "endLine": 10,
+          "params": [
+            "key",
+            "defaultValue"
+          ]
+        },
+        {
+          "name": "loadConfig",
+          "startLine": 12,
+          "endLine": 22,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "loadConfig",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadConfig",
+          "callee": "parseInt",
+          "lineNumber": 14
+        },
+        {
+          "caller": "loadConfig",
+          "callee": "getEnv",
+          "lineNumber": 14
+        },
+        {
+          "caller": "loadConfig",
+          "callee": "getEnv",
+          "lineNumber": 15
+        },
+        {
+          "caller": "loadConfig",
+          "callee": "getEnv",
+          "lineNumber": 19
+        },
+        {
+          "caller": "loadConfig",
+          "callee": "getEnv",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 100,
+      "nonEmptyLines": 87,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/longbridge-client.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 145,
+      "nonEmptyLines": 134,
+      "classes": [
+        {
+          "name": "LongbridgeClient",
+          "startLine": 13,
+          "endLine": 145,
+          "methods": [
+            "constructor",
+            "connect",
+            "listTools",
+            "callTool",
+            "getTextContent",
+            "parseJsonResult",
+            "close",
+            "call"
+          ],
+          "properties": [
+            "mcpUrl",
+            "bearerToken",
+            "client"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LongbridgeClient",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "connect",
+          "callee": "this.client.connect",
+          "lineNumber": 40
+        },
+        {
+          "caller": "listTools",
+          "callee": "this.client.request",
+          "lineNumber": 49
+        },
+        {
+          "caller": "callTool",
+          "callee": "this.client.request",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getTextContent",
+          "callee": "result.content.find",
+          "lineNumber": 91
+        },
+        {
+          "caller": "getTextContent",
+          "callee": "JSON.stringify",
+          "lineNumber": 92
+        },
+        {
+          "caller": "parseJsonResult",
+          "callee": "this.getTextContent",
+          "lineNumber": 102
+        },
+        {
+          "caller": "parseJsonResult",
+          "callee": "JSON.parse",
+          "lineNumber": 104
+        },
+        {
+          "caller": "close",
+          "callee": "this.client.close",
+          "lineNumber": 114
+        },
+        {
+          "caller": "call",
+          "callee": "client.connect",
+          "lineNumber": 133
+        },
+        {
+          "caller": "call",
+          "callee": "client.callTool",
+          "lineNumber": 134
+        },
+        {
+          "caller": "call",
+          "callee": "client.getTextContent",
+          "lineNumber": 137
+        },
+        {
+          "caller": "call",
+          "callee": "client.parseJsonResult",
+          "lineNumber": 140
+        },
+        {
+          "caller": "call",
+          "callee": "client.close",
+          "lineNumber": 142
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

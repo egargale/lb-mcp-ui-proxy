@@ -1,0 +1,20 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 5,
+  "edgesRestored": 6,
+  "crossBatchEdgesAdded": 9,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "5 missing nodes recovered: file:src/ui/market.ts, file:src/tools/register.ts, function:src/tools/register.ts:registerTools, config:tsconfig.json, config:package.json",
+    "These nodes were absent from all batch outputs despite the corresponding files being listed in batches.json and present on disk -- the LLM analysis simply did not produce nodes for them",
+    "6 dropped edges restored: the 5 reported by the merge script plus the tested_by edge from file:src/ui/market.ts to file:src/__tests__/market.test.ts that was in batch-0 but also dropped due to the missing market.ts node",
+    "9 cross-batch import edges added for file:src/tools/register.ts (imports from longbridge-client, chart, dca, market, options, orders, portfolio, quotes) and file:src/ui/market.ts (imports from styles, utils), all backed by batchImportData in batches.json",
+    "Added contains and exports edges for file:src/tools/register.ts -> function:src/tools/register.ts:registerTools since the function was recovered",
+    "All recovered nodes created with summary='No summary available', tags=['untagged'], and complexity='moderate' (or 'simple' for config files) as sensible defaults",
+    "Batch-5 (config/docs batch) analyzed .env.example, AGENTS.md, CONTEXT.md, README.md, package.json, and tsconfig.json but only produced nodes for the first 4 -- the LLM skipped package.json and tsconfig.json entirely",
+    "Batch-1 file list included src/ui/market.ts and src/tools/register.ts but no analysis nodes were produced for either file",
+    "The merge script's 'Fixed' section (1 x tested_by edges dropped) appears correct and minor",
+    "Final graph: 63 nodes, 118 edges, 0 dangling edges, 0 duplicate nodes, 0 duplicate edges"
+  ]
+}

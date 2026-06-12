@@ -1,0 +1,663 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "summary": "Full project documentation including quick start guide, Docker setup, configuration reference, architecture diagram, tool catalog with parameter examples, API endpoint listing, and tech stack overview",
+      "type": "document"
+    },
+    {
+      "id": "file:src/index.ts",
+      "score": 4,
+      "name": "index.ts",
+      "summary": "Main entry point that bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session transport management and tool registration.",
+      "type": "file"
+    },
+    {
+      "id": "file:src/__tests__/market.test.ts",
+      "score": 2,
+      "name": "market.test.ts",
+      "summary": "Test suite for renderMarketOverview covering HTML output, market filtering, index rendering from arrays and nested data, market status cards, empty states, and HTML escaping.",
+      "type": "file"
+    },
+    {
+      "id": "file:src/__tests__/chart.test.ts",
+      "score": 2,
+      "name": "chart.test.ts",
+      "summary": "Test suite for the chart view renderer, verifying HTML output structure, symbol/period display, stats conditional rendering, and HTML escaping in the chart heading.",
+      "type": "file"
+    },
+    {
+      "id": "file:src/__tests__/utils.test.ts",
+      "score": 2,
+      "name": "utils.test.ts",
+      "summary": "Comprehensive test suite covering all seven utility functions: formatCurrency, formatNumber, formatPercent, pnlClass, arrow, truncate, and escapeHtml, with edge cases for null/undefined, string coerci",
+      "type": "file"
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:src/ui/utils.ts",
+      "fanIn": 8,
+      "name": "utils.ts"
+    },
+    {
+      "id": "file:src/ui/styles.ts",
+      "fanIn": 8,
+      "name": "styles.ts"
+    },
+    {
+      "id": "file:src/config.ts",
+      "fanIn": 4,
+      "name": "config.ts"
+    },
+    {
+      "id": "file:src/index.ts",
+      "fanIn": 3,
+      "name": "index.ts"
+    },
+    {
+      "id": "file:src/longbridge-client.ts",
+      "fanIn": 2,
+      "name": "longbridge-client.ts"
+    },
+    {
+      "id": "file:src/ui/chart.ts",
+      "fanIn": 2,
+      "name": "chart.ts"
+    },
+    {
+      "id": "file:src/ui/dca.ts",
+      "fanIn": 2,
+      "name": "dca.ts"
+    },
+    {
+      "id": "service:Dockerfile:builder",
+      "fanIn": 2,
+      "name": "builder"
+    },
+    {
+      "id": "file:src/ui/options.ts",
+      "fanIn": 2,
+      "name": "options.ts"
+    },
+    {
+      "id": "file:src/ui/orders.ts",
+      "fanIn": 2,
+      "name": "orders.ts"
+    },
+    {
+      "id": "file:src/ui/portfolio.ts",
+      "fanIn": 2,
+      "name": "portfolio.ts"
+    },
+    {
+      "id": "file:src/ui/quotes.ts",
+      "fanIn": 2,
+      "name": "quotes.ts"
+    },
+    {
+      "id": "file:src/ui/market.ts",
+      "fanIn": 2,
+      "name": "market.ts"
+    },
+    {
+      "id": "file:src/__tests__/market.test.ts",
+      "fanIn": 1,
+      "name": "market.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/chart.test.ts",
+      "fanIn": 1,
+      "name": "chart.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/utils.test.ts",
+      "fanIn": 1,
+      "name": "utils.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/dca.test.ts",
+      "fanIn": 1,
+      "name": "dca.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/styles.test.ts",
+      "fanIn": 1,
+      "name": "styles.test.ts"
+    },
+    {
+      "id": "service:Dockerfile:runner",
+      "fanIn": 1,
+      "name": "runner"
+    },
+    {
+      "id": "config:.env.example",
+      "fanIn": 1,
+      "name": ".env.example"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:src/tools/register.ts",
+      "fanOut": 8,
+      "name": "register.ts"
+    },
+    {
+      "id": "service:Dockerfile",
+      "fanOut": 5,
+      "name": "Dockerfile"
+    },
+    {
+      "id": "file:src/ui/chart.ts",
+      "fanOut": 3,
+      "name": "chart.ts"
+    },
+    {
+      "id": "file:src/ui/dca.ts",
+      "fanOut": 3,
+      "name": "dca.ts"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "fanOut": 3,
+      "name": "AGENTS.md"
+    },
+    {
+      "id": "document:CONTEXT.md",
+      "fanOut": 3,
+      "name": "CONTEXT.md"
+    },
+    {
+      "id": "document:README.md",
+      "fanOut": 3,
+      "name": "README.md"
+    },
+    {
+      "id": "file:src/ui/options.ts",
+      "fanOut": 3,
+      "name": "options.ts"
+    },
+    {
+      "id": "file:src/ui/orders.ts",
+      "fanOut": 3,
+      "name": "orders.ts"
+    },
+    {
+      "id": "file:src/ui/portfolio.ts",
+      "fanOut": 3,
+      "name": "portfolio.ts"
+    },
+    {
+      "id": "file:src/ui/quotes.ts",
+      "fanOut": 3,
+      "name": "quotes.ts"
+    },
+    {
+      "id": "file:src/ui/market.ts",
+      "fanOut": 3,
+      "name": "market.ts"
+    },
+    {
+      "id": "file:src/index.ts",
+      "fanOut": 2,
+      "name": "index.ts"
+    },
+    {
+      "id": "document:docs/agents/domain.md",
+      "fanOut": 2,
+      "name": "domain.md"
+    },
+    {
+      "id": "file:src/__tests__/market.test.ts",
+      "fanOut": 1,
+      "name": "market.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/chart.test.ts",
+      "fanOut": 1,
+      "name": "chart.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/utils.test.ts",
+      "fanOut": 1,
+      "name": "utils.test.ts"
+    },
+    {
+      "id": "file:src/ui/utils.ts",
+      "fanOut": 1,
+      "name": "utils.ts"
+    },
+    {
+      "id": "file:src/__tests__/dca.test.ts",
+      "fanOut": 1,
+      "name": "dca.test.ts"
+    },
+    {
+      "id": "file:src/__tests__/styles.test.ts",
+      "fanOut": 1,
+      "name": "styles.test.ts"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:src/index.ts",
+    "order": [
+      "file:src/index.ts",
+      "file:src/config.ts",
+      "file:src/tools/register.ts",
+      "file:src/longbridge-client.ts",
+      "file:src/ui/chart.ts",
+      "file:src/ui/dca.ts",
+      "file:src/ui/market.ts",
+      "file:src/ui/options.ts",
+      "file:src/ui/orders.ts",
+      "file:src/ui/portfolio.ts",
+      "file:src/ui/quotes.ts",
+      "file:src/ui/styles.ts",
+      "file:src/ui/utils.ts"
+    ],
+    "depthMap": {
+      "file:src/index.ts": 0,
+      "file:src/config.ts": 1,
+      "file:src/tools/register.ts": 1,
+      "file:src/longbridge-client.ts": 2,
+      "file:src/ui/chart.ts": 2,
+      "file:src/ui/dca.ts": 2,
+      "file:src/ui/market.ts": 2,
+      "file:src/ui/options.ts": 2,
+      "file:src/ui/orders.ts": 2,
+      "file:src/ui/portfolio.ts": 2,
+      "file:src/ui/quotes.ts": 2,
+      "file:src/ui/styles.ts": 3,
+      "file:src/ui/utils.ts": 3
+    },
+    "byDepth": {
+      "0": [
+        "file:src/index.ts"
+      ],
+      "1": [
+        "file:src/config.ts",
+        "file:src/tools/register.ts"
+      ],
+      "2": [
+        "file:src/longbridge-client.ts",
+        "file:src/ui/chart.ts",
+        "file:src/ui/dca.ts",
+        "file:src/ui/market.ts",
+        "file:src/ui/options.ts",
+        "file:src/ui/orders.ts",
+        "file:src/ui/portfolio.ts",
+        "file:src/ui/quotes.ts"
+      ],
+      "3": [
+        "file:src/ui/styles.ts",
+        "file:src/ui/utils.ts"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:AGENTS.md",
+        "name": "AGENTS.md",
+        "summary": "Brief agent skills configuration referencing the issue tracker, triage label vocabulary, and single-context domain docs setup used by CI/CD automation."
+      },
+      {
+        "id": "document:CONTEXT.md",
+        "name": "CONTEXT.md",
+        "summary": "Comprehensive domain reference covering MCP protocol concepts, proxy architecture, tool naming conventions, data flow, session management, UI architecture, and a glossary of key terms for the project."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "summary": "Full project documentation including quick start guide, Docker setup, configuration reference, architecture diagram, tool catalog with parameter examples, API endpoint listing, and tech stack overview"
+      },
+      {
+        "id": "document:docs/agents/domain.md",
+        "name": "domain.md",
+        "summary": "Guides engineering skills on how to consume the repo's domain documentation, including reading CONTEXT.md, CONTEXT-MAP.md, and ADRs before exploring code. Defines glossary usage rules and ADR conflict"
+      },
+      {
+        "id": "document:docs/agents/issue-tracker.md",
+        "name": "issue-tracker.md",
+        "summary": "Documents the GitHub issue tracker conventions for this repo, providing CLI commands for creating, reading, listing, commenting on, and labeling issues via the gh CLI."
+      },
+      {
+        "id": "document:docs/agents/triage-labels.md",
+        "name": "triage-labels.md",
+        "summary": "Maps five canonical triage roles (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) to the actual label strings used in the repo's GitHub issue tracker."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:Dockerfile",
+        "name": "Dockerfile",
+        "summary": "Multi-stage Docker build that compiles the TypeScript proxy application in a builder stage and produces a minimal Node.js production image exposing port 3456."
+      },
+      {
+        "id": "service:Dockerfile:builder",
+        "name": "builder",
+        "summary": "Build stage that installs npm dependencies and compiles TypeScript source to JavaScript in /app/dist."
+      },
+      {
+        "id": "service:Dockerfile:runner",
+        "name": "runner",
+        "summary": "Production runtime stage that copies compiled artifacts from the builder, sets NODE_ENV=production, and runs the application on port 3456."
+      }
+    ],
+    "data": [],
+    "config": [
+      {
+        "id": "config:.env.example",
+        "name": ".env.example",
+        "summary": "Template environment file defining four runtime variables for the proxy server: PORT, LONGBRIDGE_MCP_URL, LONGBRIDGE_TOKEN, and LOG_LEVEL."
+      },
+      {
+        "id": "config:.claude/settings.json",
+        "name": "settings.json",
+        "summary": "Claude Code plugin configuration enabling the understand-anything plugin for codebase analysis."
+      },
+      {
+        "id": "config:.understand-anything/.understandignore",
+        "name": ".understandignore",
+        "summary": "Ignore patterns file for the understand-anything analyzer, using .gitignore syntax to exclude files from codebase analysis."
+      },
+      {
+        "id": "config:tsconfig.json",
+        "name": "tsconfig.json",
+        "summary": "No summary available"
+      },
+      {
+        "id": "config:package.json",
+        "name": "package.json",
+        "summary": "No summary available"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "file:src/__tests__/market.test.ts",
+        "file:src/ui/market.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/chart.test.ts",
+        "file:src/ui/chart.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/utils.test.ts",
+        "file:src/ui/utils.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/dca.test.ts",
+        "file:src/ui/dca.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/styles.test.ts",
+        "file:src/ui/styles.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/options.test.ts",
+        "file:src/ui/options.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/orders.test.ts",
+        "file:src/ui/orders.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/portfolio.test.ts",
+        "file:src/ui/portfolio.ts"
+      ],
+      "edgeCount": 2
+    },
+    {
+      "nodes": [
+        "file:src/__tests__/quotes.test.ts",
+        "file:src/ui/quotes.ts"
+      ],
+      "edgeCount": 2
+    }
+  ],
+  "layers": {
+    "count": 6,
+    "list": [
+      {
+        "id": "layer:root-config",
+        "name": "Root Configuration",
+        "description": "Project manifest, TypeScript config, environment templates, and Docker setup"
+      },
+      {
+        "id": "layer:core-server",
+        "name": "Core Server",
+        "description": "Application entry point, configuration loader, and Longbridge MCP client"
+      },
+      {
+        "id": "layer:tool-registration",
+        "name": "Tool Registration",
+        "description": "MCP tool definitions that wire Longbridge API calls to UI renderers"
+      },
+      {
+        "id": "layer:ui-renderers",
+        "name": "UI Renderers",
+        "description": "HTML rendering modules for charts, portfolios, orders, quotes, options, market data, and DCA plans"
+      },
+      {
+        "id": "layer:tests",
+        "name": "Test Suite",
+        "description": "Unit tests covering all modules with 82 tests across renderers, utilities, and core logic"
+      },
+      {
+        "id": "layer:docs",
+        "name": "Documentation",
+        "description": "Project documentation including README, architecture context, and agent instructions"
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:src/__tests__/market.test.ts": {
+      "name": "market.test.ts",
+      "type": "file",
+      "summary": "Test suite for renderMarketOverview covering HTML output, market filtering, index rendering from arrays and nested data, market status cards, empty states, and HTML escaping."
+    },
+    "file:src/config.ts": {
+      "name": "config.ts",
+      "type": "file",
+      "summary": "Loads application configuration from environment variables, including port, Longbridge MCP URL, auth token, and log level, with sensible defaults."
+    },
+    "file:src/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Main entry point that bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session transport management and tool registration."
+    },
+    "file:src/longbridge-client.ts": {
+      "name": "longbridge-client.ts",
+      "type": "file",
+      "summary": "MCP client wrapper that connects to the Longbridge MCP server over Streamable HTTP with Bearer token auth, providing methods to list tools, call tools, and parse JSON results, plus a static one-shot call helper."
+    },
+    "file:src/__tests__/chart.test.ts": {
+      "name": "chart.test.ts",
+      "type": "file",
+      "summary": "Test suite for the chart view renderer, verifying HTML output structure, symbol/period display, stats conditional rendering, and HTML escaping in the chart heading."
+    },
+    "file:src/__tests__/utils.test.ts": {
+      "name": "utils.test.ts",
+      "type": "file",
+      "summary": "Comprehensive test suite covering all seven utility functions: formatCurrency, formatNumber, formatPercent, pnlClass, arrow, truncate, and escapeHtml, with edge cases for null/undefined, string coercion, and special characters."
+    },
+    "file:src/ui/chart.ts": {
+      "name": "chart.ts",
+      "type": "file",
+      "summary": "Renders a full HTML page containing an interactive candlestick chart for a given stock symbol, including canvas-based drawing with volume bars, price grid, and optional stats panel (latest close, period high/low, average volume)."
+    },
+    "file:src/ui/utils.ts": {
+      "name": "utils.ts",
+      "type": "file",
+      "summary": "Shared utility module providing seven pure functions for formatting currency, numbers, and percentages, determining PnL direction, generating arrow indicators, truncating strings, and escaping HTML entities."
+    },
+    "file:src/__tests__/dca.test.ts": {
+      "name": "dca.test.ts",
+      "type": "file",
+      "summary": "Test suite for the DCA plans renderer, verifying plan rendering with symbols/amounts, P&L color highlighting, next run dates, and alternative field name handling."
+    },
+    "file:src/__tests__/styles.test.ts": {
+      "name": "styles.test.ts",
+      "type": "file",
+      "summary": "Test suite for the shared styles module, verifying that htmlPage produces complete HTML documents with correct title, body content, and embedded CSS."
+    },
+    "file:src/ui/dca.ts": {
+      "name": "dca.ts",
+      "type": "file",
+      "summary": "Renders Dollar-Cost Averaging plan data as styled HTML cards, showing symbol, frequency, status, invested amount, current value, and P&L with color-coded indicators."
+    },
+    "file:src/ui/styles.ts": {
+      "name": "styles.ts",
+      "type": "file",
+      "summary": "Defines shared CSS styles (dark theme with card, grid, badge, and button components) and the htmlPage wrapper function used by all UI renderers to produce complete HTML documents."
+    },
+    "service:Dockerfile": {
+      "name": "Dockerfile",
+      "type": "service",
+      "summary": "Multi-stage Docker build that compiles the TypeScript proxy application in a builder stage and produces a minimal Node.js production image exposing port 3456."
+    },
+    "service:Dockerfile:builder": {
+      "name": "builder",
+      "type": "service",
+      "summary": "Build stage that installs npm dependencies and compiles TypeScript source to JavaScript in /app/dist."
+    },
+    "service:Dockerfile:runner": {
+      "name": "runner",
+      "type": "service",
+      "summary": "Production runtime stage that copies compiled artifacts from the builder, sets NODE_ENV=production, and runs the application on port 3456."
+    },
+    "config:.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Template environment file defining four runtime variables for the proxy server: PORT, LONGBRIDGE_MCP_URL, LONGBRIDGE_TOKEN, and LOG_LEVEL."
+    },
+    "document:AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Brief agent skills configuration referencing the issue tracker, triage label vocabulary, and single-context domain docs setup used by CI/CD automation."
+    },
+    "document:CONTEXT.md": {
+      "name": "CONTEXT.md",
+      "type": "document",
+      "summary": "Comprehensive domain reference covering MCP protocol concepts, proxy architecture, tool naming conventions, data flow, session management, UI architecture, and a glossary of key terms for the project."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Full project documentation including quick start guide, Docker setup, configuration reference, architecture diagram, tool catalog with parameter examples, API endpoint listing, and tech stack overview."
+    },
+    "document:docs/agents/domain.md": {
+      "name": "domain.md",
+      "type": "document",
+      "summary": "Guides engineering skills on how to consume the repo's domain documentation, including reading CONTEXT.md, CONTEXT-MAP.md, and ADRs before exploring code. Defines glossary usage rules and ADR conflict-flagging conventions."
+    },
+    "document:docs/agents/issue-tracker.md": {
+      "name": "issue-tracker.md",
+      "type": "document",
+      "summary": "Documents the GitHub issue tracker conventions for this repo, providing CLI commands for creating, reading, listing, commenting on, and labeling issues via the gh CLI."
+    },
+    "document:docs/agents/triage-labels.md": {
+      "name": "triage-labels.md",
+      "type": "document",
+      "summary": "Maps five canonical triage roles (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) to the actual label strings used in the repo's GitHub issue tracker."
+    },
+    "config:.claude/settings.json": {
+      "name": "settings.json",
+      "type": "config",
+      "summary": "Claude Code plugin configuration enabling the understand-anything plugin for codebase analysis."
+    },
+    "config:.understand-anything/.understandignore": {
+      "name": ".understandignore",
+      "type": "config",
+      "summary": "Ignore patterns file for the understand-anything analyzer, using .gitignore syntax to exclude files from codebase analysis."
+    },
+    "file:src/__tests__/options.test.ts": {
+      "name": "options.test.ts",
+      "type": "file",
+      "summary": "Test suite for the options UI module, verifying option chain rendering with call/put filtering and price alert display with active/triggered status counting."
+    },
+    "file:src/__tests__/orders.test.ts": {
+      "name": "orders.test.ts",
+      "type": "file",
+      "summary": "Test suite for the orders UI module, covering order list rendering with side badges, order form with XSS escaping, and order confirmation display."
+    },
+    "file:src/__tests__/portfolio.test.ts": {
+      "name": "portfolio.test.ts",
+      "type": "file",
+      "summary": "Test suite for the portfolio dashboard UI, validating total value display, position table rendering, day P&L conditional display, and cash/buying power sections."
+    },
+    "file:src/__tests__/quotes.test.ts": {
+      "name": "quotes.test.ts",
+      "type": "file",
+      "summary": "Test suite for the quotes UI module, verifying quote card rendering with price/change display, amplitude bar conditional rendering, search results table, and HTML escaping."
+    },
+    "file:src/ui/options.ts": {
+      "name": "options.ts",
+      "type": "file",
+      "summary": "Options chain and price alert UI renderer producing interactive HTML pages with call/put tables, Greeks columns, and alert toggle switches."
+    },
+    "file:src/ui/orders.ts": {
+      "name": "orders.ts",
+      "type": "file",
+      "summary": "Order management UI renderer generating HTML pages for order lists with status badges, a new order entry form, and order submission confirmation views."
+    },
+    "file:src/ui/portfolio.ts": {
+      "name": "portfolio.ts",
+      "type": "file",
+      "summary": "Portfolio dashboard UI renderer producing an HTML page with total value, P&L summary cards, cash/buying power, and a positions table with per-row P&L coloring."
+    },
+    "file:src/ui/quotes.ts": {
+      "name": "quotes.ts",
+      "type": "file",
+      "summary": "Stock quote and search UI renderer generating HTML pages for real-time quote cards with price/change details and stock search result tables."
+    },
+    "file:src/ui/market.ts": {
+      "name": "market.ts",
+      "type": "file",
+      "summary": "No summary available"
+    },
+    "file:src/tools/register.ts": {
+      "name": "register.ts",
+      "type": "file",
+      "summary": "No summary available"
+    },
+    "config:tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "No summary available"
+    },
+    "config:package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "No summary available"
+    }
+  },
+  "totalNodes": 36,
+  "totalEdges": 60
+}

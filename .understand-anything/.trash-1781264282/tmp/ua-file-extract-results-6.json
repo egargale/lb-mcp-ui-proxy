@@ -1,0 +1,679 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [
+    "src/__tests__/quote.test.ts",
+    "src/ui/quote.ts"
+  ],
+  "results": [
+    {
+      "path": ".claude/settings.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "sections": [
+        {
+          "heading": "enabledPlugins",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "fileCategory": "config",
+      "totalLines": 21,
+      "nonEmptyLines": 16,
+      "metrics": {}
+    },
+    {
+      "path": "src/__tests__/options.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 42,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/__tests__/orders.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 60,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/__tests__/portfolio.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 55,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/ui/options.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 181,
+      "nonEmptyLines": 167,
+      "functions": [
+        {
+          "name": "renderOptionChain",
+          "startLine": 26,
+          "endLine": 57,
+          "params": [
+            "symbol",
+            "options"
+          ]
+        },
+        {
+          "name": "renderOptionTable",
+          "startLine": 59,
+          "endLine": 105,
+          "params": [
+            "title",
+            "opts",
+            "badgeClass",
+            "isCall"
+          ]
+        },
+        {
+          "name": "renderAlerts",
+          "startLine": 120,
+          "endLine": 181,
+          "params": [
+            "alerts"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "renderOptionChain",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "renderAlerts",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "renderOptionChain",
+          "callee": "options.filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "(o.option_type ?? \"\").toLowerCase().includes",
+          "lineNumber": 31
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "(o.option_type ?? \"\").toLowerCase",
+          "lineNumber": 31
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "options.filter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "(o.option_type ?? \"\").toLowerCase().includes",
+          "lineNumber": 34
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "(o.option_type ?? \"\").toLowerCase",
+          "lineNumber": 34
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "escapeHtml",
+          "lineNumber": 41
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "renderOptionTable",
+          "lineNumber": 52
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "renderOptionTable",
+          "lineNumber": 53
+        },
+        {
+          "caller": "renderOptionChain",
+          "callee": "htmlPage",
+          "lineNumber": 56
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "opts\n\t\t.slice(0, 20)\n\t\t.map((o) => {\n\t\t\tconst change = o.last_price ?? 0;\n\t\t\tconst changeClass = isCall ? \"up\" : \"down\";\n\t\t\treturn `\n    <tr>\n      <td>${escapeHtml(o.expiry_date ?? \"\")}</td>\n      <td style=\"font-weight:600\">${formatCurrency(o.strike_price ?? 0)}</td>\n      <td class=\"${changeClass}\">${formatCurrency(change)}</td>\n      <td>${o.implied_volatility != null ? formatPercent(o.implied_volatility) : \"-\"}</td>\n      <td class=\"text-xs\">${o.delta != null ? o.delta.toFixed(3) : \"-\"}</td>\n      <td class=\"text-xs\">${o.gamma != null ? o.gamma.toFixed(3) : \"-\"}</td>\n    </tr>`;\n\t\t})\n\t\t.join",
+          "lineNumber": 69
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "opts\n\t\t.slice(0, 20)\n\t\t.map",
+          "lineNumber": 69
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "opts\n\t\t.slice",
+          "lineNumber": 69
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "escapeHtml",
+          "lineNumber": 76
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "formatCurrency",
+          "lineNumber": 77
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "formatCurrency",
+          "lineNumber": 78
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "formatPercent",
+          "lineNumber": 79
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "o.delta.toFixed",
+          "lineNumber": 80
+        },
+        {
+          "caller": "renderOptionTable",
+          "callee": "o.gamma.toFixed",
+          "lineNumber": 81
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "alerts.filter",
+          "lineNumber": 121
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "(a.status ?? \"\").toLowerCase",
+          "lineNumber": 122
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "alerts\n\t\t.map((a) => {\n\t\t\tconst isActive = (a.status ?? \"\").toLowerCase() !== \"triggered\";\n\t\t\treturn `\n    <tr>\n      <td><strong>${escapeHtml(a.symbol ?? \"N/A\")}</strong></td>\n      <td class=\"text-xs\">${escapeHtml(a.condition ?? a.type ?? \"\")}</td>\n      <td>${a.threshold != null ? formatCurrency(a.threshold) : \"-\"}</td>\n      <td>${a.current_price != null ? formatCurrency(a.current_price) : \"-\"}</td>\n      <td>\n        <span style=\"display:inline-block;width:40px;height:22px;background:#334155;border-radius:11px;position:relative;cursor:pointer;${isActive ? \"background:#22c55e\" : \"\"}\"\n          onclick=\"this.style.background=this.style.background==='#22c55e'?'#334155':'#22c55e'\">\n          <span style=\"display:inline-block;width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:2px;${isActive ? \"right:2px\" : \"left:2px\"}\"></span>\n        </span>\n      </td>\n      <td class=\"text-xs text-muted\">${a.triggered_at ? escapeHtml(a.triggered_at.slice(0, 16)) : \"-\"}</td>\n    </tr>`;\n\t\t})\n\t\t.join",
+          "lineNumber": 125
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "alerts\n\t\t.map",
+          "lineNumber": 125
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "(a.status ?? \"\").toLowerCase",
+          "lineNumber": 127
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "escapeHtml",
+          "lineNumber": 130
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "escapeHtml",
+          "lineNumber": 131
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "formatCurrency",
+          "lineNumber": 132
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "formatCurrency",
+          "lineNumber": 133
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "escapeHtml",
+          "lineNumber": 140
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "a.triggered_at.slice",
+          "lineNumber": 140
+        },
+        {
+          "caller": "renderAlerts",
+          "callee": "htmlPage",
+          "lineNumber": 180
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/ui/orders.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 212,
+      "nonEmptyLines": 189,
+      "functions": [
+        {
+          "name": "renderOrders",
+          "startLine": 25,
+          "endLine": 63,
+          "params": [
+            "orders"
+          ]
+        },
+        {
+          "name": "renderOrderRow",
+          "startLine": 65,
+          "endLine": 95,
+          "params": [
+            "o"
+          ]
+        },
+        {
+          "name": "renderOrderForm",
+          "startLine": 106,
+          "endLine": 193,
+          "params": [
+            "defaults"
+          ]
+        },
+        {
+          "name": "renderOrderConfirmation",
+          "startLine": 195,
+          "endLine": 208,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "truncateId",
+          "startLine": 210,
+          "endLine": 212,
+          "params": [
+            "id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "renderOrders",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "renderOrderForm",
+          "line": 106,
+          "isDefault": false
+        },
+        {
+          "name": "renderOrderConfirmation",
+          "line": 195,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "renderOrders",
+          "callee": "orders.map((o) => renderOrderRow(o)).join",
+          "lineNumber": 51
+        },
+        {
+          "caller": "renderOrders",
+          "callee": "orders.map",
+          "lineNumber": 51
+        },
+        {
+          "caller": "renderOrders",
+          "callee": "renderOrderRow",
+          "lineNumber": 51
+        },
+        {
+          "caller": "renderOrders",
+          "callee": "htmlPage",
+          "lineNumber": 62
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "side.toLowerCase",
+          "lineNumber": 67
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "status.toLowerCase",
+          "lineNumber": 75
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "[\"filled\", \"executed\"].includes",
+          "lineNumber": 76
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "[\"pending\", \"submitted\"].includes",
+          "lineNumber": 78
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "[\"cancelled\", \"rejected\"].includes",
+          "lineNumber": 80
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 86
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "truncateId",
+          "lineNumber": 86
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 87
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 88
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 89
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "formatCurrency",
+          "lineNumber": 90
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "(o.quantity ?? 0).toLocaleString",
+          "lineNumber": 91
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 92
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "escapeHtml",
+          "lineNumber": 93
+        },
+        {
+          "caller": "renderOrderRow",
+          "callee": "o.submitted_at.slice",
+          "lineNumber": 93
+        },
+        {
+          "caller": "renderOrderForm",
+          "callee": "escapeHtml",
+          "lineNumber": 110
+        },
+        {
+          "caller": "renderOrderForm",
+          "callee": "escapeHtml",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderOrderForm",
+          "callee": "htmlPage",
+          "lineNumber": 192
+        },
+        {
+          "caller": "renderOrderConfirmation",
+          "callee": "escapeHtml",
+          "lineNumber": 203
+        },
+        {
+          "caller": "renderOrderConfirmation",
+          "callee": "String",
+          "lineNumber": 203
+        },
+        {
+          "caller": "renderOrderConfirmation",
+          "callee": "escapeHtml",
+          "lineNumber": 204
+        },
+        {
+          "caller": "renderOrderConfirmation",
+          "callee": "JSON.stringify",
+          "lineNumber": 204
+        },
+        {
+          "caller": "renderOrderConfirmation",
+          "callee": "htmlPage",
+          "lineNumber": 207
+        },
+        {
+          "caller": "truncateId",
+          "callee": "id.slice",
+          "lineNumber": 211
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/ui/portfolio.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 150,
+      "nonEmptyLines": 140,
+      "functions": [
+        {
+          "name": "renderPortfolioDashboard",
+          "startLine": 39,
+          "endLine": 127,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "renderPositionRow",
+          "startLine": 129,
+          "endLine": 150,
+          "params": [
+            "pos"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "renderPortfolioDashboard",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "new Date().toLocaleString",
+          "lineNumber": 55
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatCurrency",
+          "lineNumber": 62
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "pnlClass",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "arrow",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatCurrency",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "Math.abs",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatPercent",
+          "lineNumber": 66
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "pnlClass",
+          "lineNumber": 73
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "arrow",
+          "lineNumber": 73
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatCurrency",
+          "lineNumber": 73
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "Math.abs",
+          "lineNumber": 73
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatCurrency",
+          "lineNumber": 82
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "formatCurrency",
+          "lineNumber": 93
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "positions.map((p) => renderPositionRow(p)).join",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "positions.map",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "renderPositionRow",
+          "lineNumber": 115
+        },
+        {
+          "caller": "renderPortfolioDashboard",
+          "callee": "htmlPage",
+          "lineNumber": 126
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "escapeHtml",
+          "lineNumber": 141
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "escapeHtml",
+          "lineNumber": 142
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "qty.toLocaleString",
+          "lineNumber": 144
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "formatCurrency",
+          "lineNumber": 145
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "formatCurrency",
+          "lineNumber": 146
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "pnlClass",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "arrow",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "formatCurrency",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "Math.abs",
+          "lineNumber": 147
+        },
+        {
+          "caller": "renderPositionRow",
+          "callee": "formatPercent",
+          "lineNumber": 148
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

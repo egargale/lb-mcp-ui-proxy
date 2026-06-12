@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/agents/domain.md",
+      "type": "document",
+      "name": "domain.md",
+      "filePath": "docs/agents/domain.md",
+      "summary": "Guides engineering skills on how to consume the repo's domain documentation, including reading CONTEXT.md, CONTEXT-MAP.md, and ADRs before exploring code. Defines glossary usage rules and ADR conflict-flagging conventions.",
+      "tags": ["documentation", "conventions", "domain-language", "agent-guidance"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/agents/issue-tracker.md",
+      "type": "document",
+      "name": "issue-tracker.md",
+      "filePath": "docs/agents/issue-tracker.md",
+      "summary": "Documents the GitHub issue tracker conventions for this repo, providing CLI commands for creating, reading, listing, commenting on, and labeling issues via the gh CLI.",
+      "tags": ["documentation", "issue-tracker", "github", "agent-guidance"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/agents/triage-labels.md",
+      "type": "document",
+      "name": "triage-labels.md",
+      "filePath": "docs/agents/triage-labels.md",
+      "summary": "Maps five canonical triage roles (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) to the actual label strings used in the repo's GitHub issue tracker.",
+      "tags": ["documentation", "triage", "labels", "agent-guidance"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/agents/domain.md",
+      "target": "document:CONTEXT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/agents/domain.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

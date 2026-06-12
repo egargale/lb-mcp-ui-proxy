@@ -1,0 +1,635 @@
+{
+  "nodes": [
+    {
+      "id": "config:.claude/settings.json",
+      "type": "config",
+      "name": "settings.json",
+      "filePath": ".claude/settings.json",
+      "summary": "Claude Code plugin configuration enabling the understand-anything plugin for codebase analysis.",
+      "tags": [
+        "configuration",
+        "plugin",
+        "development"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.understand-anything/.understandignore",
+      "type": "config",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "Ignore patterns file for the understand-anything analyzer, using .gitignore syntax to exclude files from codebase analysis.",
+      "tags": [
+        "configuration",
+        "analysis",
+        "ignore-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/options.test.ts",
+      "type": "file",
+      "name": "options.test.ts",
+      "filePath": "src/__tests__/options.test.ts",
+      "summary": "Test suite for the options UI module, verifying option chain rendering with call/put filtering and price alert display with active/triggered status counting.",
+      "tags": [
+        "test",
+        "options",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/orders.test.ts",
+      "type": "file",
+      "name": "orders.test.ts",
+      "filePath": "src/__tests__/orders.test.ts",
+      "summary": "Test suite for the orders UI module, covering order list rendering with side badges, order form with XSS escaping, and order confirmation display.",
+      "tags": [
+        "test",
+        "orders",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/portfolio.test.ts",
+      "type": "file",
+      "name": "portfolio.test.ts",
+      "filePath": "src/__tests__/portfolio.test.ts",
+      "summary": "Test suite for the portfolio dashboard UI, validating total value display, position table rendering, day P&L conditional display, and cash/buying power sections.",
+      "tags": [
+        "test",
+        "portfolio",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/quotes.test.ts",
+      "type": "file",
+      "name": "quotes.test.ts",
+      "filePath": "src/__tests__/quotes.test.ts",
+      "summary": "Test suite for the quotes UI module, verifying quote card rendering with price/change display, amplitude bar conditional rendering, search results table, and HTML escaping.",
+      "tags": [
+        "test",
+        "quotes",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/options.ts",
+      "type": "file",
+      "name": "options.ts",
+      "filePath": "src/ui/options.ts",
+      "summary": "Options chain and price alert UI renderer producing interactive HTML pages with call/put tables, Greeks columns, and alert toggle switches.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderOptionChain",
+      "type": "function",
+      "name": "renderOptionChain",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        26,
+        57
+      ],
+      "summary": "Renders a full HTML page displaying call and put options for a symbol, filtering by option type and delegating to renderOptionTable for each side.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderOptionTable",
+      "type": "function",
+      "name": "renderOptionTable",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        59,
+        105
+      ],
+      "summary": "Renders an HTML table of option contracts showing expiry, strike, price, implied volatility, and Greeks for calls or puts.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderAlerts",
+      "type": "function",
+      "name": "renderAlerts",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        120,
+        181
+      ],
+      "summary": "Renders an HTML page with a table of price alerts showing symbol, condition, threshold, current price, and interactive toggle switches for activation.",
+      "tags": [
+        "ui-rendering",
+        "alerts",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/orders.ts",
+      "type": "file",
+      "name": "orders.ts",
+      "filePath": "src/ui/orders.ts",
+      "summary": "Order management UI renderer generating HTML pages for order lists with status badges, a new order entry form, and order submission confirmation views.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrders",
+      "type": "function",
+      "name": "renderOrders",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        25,
+        63
+      ],
+      "summary": "Renders an HTML page listing all orders in a table with color-coded side and status badges, delegating each row to renderOrderRow.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "function",
+      "name": "renderOrderRow",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        65,
+        95
+      ],
+      "summary": "Renders a single order table row with side badge, symbol, price, quantity, status badge, and truncated order ID.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "helper"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "function",
+      "name": "renderOrderForm",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        106,
+        193
+      ],
+      "summary": "Renders an interactive order entry form with symbol, side selector, order type, price, quantity inputs, and a submit button, all wrapped in styled HTML.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "form"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "function",
+      "name": "renderOrderConfirmation",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        195,
+        208
+      ],
+      "summary": "Renders a confirmation page showing the order ID and full JSON response after order submission.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "confirmation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/orders.ts:truncateId",
+      "type": "function",
+      "name": "truncateId",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        210,
+        212
+      ],
+      "summary": "Truncates an order ID string to its first 8 characters for compact display in table rows.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/portfolio.ts",
+      "type": "file",
+      "name": "portfolio.ts",
+      "filePath": "src/ui/portfolio.ts",
+      "summary": "Portfolio dashboard UI renderer producing an HTML page with total value, P&L summary cards, cash/buying power, and a positions table with per-row P&L coloring.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "function",
+      "name": "renderPortfolioDashboard",
+      "filePath": "src/ui/portfolio.ts",
+      "lineRange": [
+        39,
+        127
+      ],
+      "summary": "Renders the main portfolio dashboard with total market value, total/day P&L cards, cash and buying power stats, and a positions table.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "function",
+      "name": "renderPositionRow",
+      "filePath": "src/ui/portfolio.ts",
+      "lineRange": [
+        129,
+        150
+      ],
+      "summary": "Renders a single portfolio position row showing symbol, name, quantity, current price, market value, and P&L with color coding.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "helper"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/quotes.ts",
+      "type": "file",
+      "name": "quotes.ts",
+      "filePath": "src/ui/quotes.ts",
+      "summary": "Stock quote and search UI renderer generating HTML pages for real-time quote cards with price/change details and stock search result tables.",
+      "tags": [
+        "ui-rendering",
+        "quotes",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "function",
+      "name": "renderQuoteCard",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        29,
+        108
+      ],
+      "summary": "Renders an HTML page displaying a real-time stock quote card with price, change, open/high/low/close, volume, turnover, and an optional amplitude bar.",
+      "tags": [
+        "ui-rendering",
+        "quotes",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "function",
+      "name": "renderSearchResults",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        120,
+        171
+      ],
+      "summary": "Renders an HTML page with a table of stock search results showing symbol, name, exchange, and type, with an empty state when no results are found.",
+      "tags": [
+        "ui-rendering",
+        "search",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:formatVolume",
+      "type": "function",
+      "name": "formatVolume",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        173,
+        178
+      ],
+      "summary": "Formats a volume number into a human-readable string with K/M/B suffixes for thousands, millions, and billions.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionChain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderAlerts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionChain",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderAlerts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:truncateId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:formatVolume",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/__tests__/options.test.ts",
+      "target": "file:src/ui/options.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/__tests__/options.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/orders.test.ts",
+      "target": "file:src/ui/orders.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/__tests__/orders.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/portfolio.test.ts",
+      "target": "file:src/ui/portfolio.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/__tests__/portfolio.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/quotes.test.ts",
+      "target": "file:src/ui/quotes.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/__tests__/quotes.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/ui/options.ts:renderOptionChain",
+      "target": "function:src/ui/options.ts:renderOptionTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/orders.ts:renderOrders",
+      "target": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "target": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 34,
+    "filesWithImports": 18,
+    "totalEdges": 33
+  },
+  "importMap": {
+    ".claude/settings.json": [],
+    ".env.example": [],
+    ".understand-anything/.understandignore": [],
+    "AGENTS.md": [],
+    "CONTEXT.md": [],
+    "Dockerfile": [],
+    "docs/agents/domain.md": [],
+    "docs/agents/issue-tracker.md": [],
+    "docs/agents/triage-labels.md": [],
+    "package.json": [],
+    "README.md": [],
+    "src/__tests__/chart.test.ts": [
+      "src/ui/chart.ts"
+    ],
+    "src/__tests__/dca.test.ts": [
+      "src/ui/dca.ts"
+    ],
+    "src/__tests__/market.test.ts": [
+      "src/ui/market.ts"
+    ],
+    "src/__tests__/options.test.ts": [
+      "src/ui/options.ts"
+    ],
+    "src/__tests__/orders.test.ts": [
+      "src/ui/orders.ts"
+    ],
+    "src/__tests__/portfolio.test.ts": [
+      "src/ui/portfolio.ts"
+    ],
+    "src/__tests__/quotes.test.ts": [
+      "src/ui/quotes.ts"
+    ],
+    "src/__tests__/styles.test.ts": [
+      "src/ui/styles.ts"
+    ],
+    "src/__tests__/utils.test.ts": [
+      "src/ui/utils.ts"
+    ],
+    "src/config.ts": [],
+    "src/index.ts": [
+      "src/config.ts",
+      "src/tools/register.ts"
+    ],
+    "src/longbridge-client.ts": [],
+    "src/tools/register.ts": [
+      "src/longbridge-client.ts",
+      "src/ui/chart.ts",
+      "src/ui/dca.ts",
+      "src/ui/market.ts",
+      "src/ui/options.ts",
+      "src/ui/orders.ts",
+      "src/ui/portfolio.ts",
+      "src/ui/quotes.ts"
+    ],
+    "src/ui/chart.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/dca.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/market.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/options.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/orders.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/portfolio.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/quotes.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/styles.ts": [],
+    "src/ui/utils.ts": [],
+    "tsconfig.json": []
+  }
+}

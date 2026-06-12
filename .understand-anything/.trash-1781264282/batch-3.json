@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "service:Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "Dockerfile",
+      "summary": "Multi-stage Docker build that compiles the TypeScript proxy application in a builder stage and produces a minimal Node.js production image exposing port 3456.",
+      "tags": ["containerization", "infrastructure", "deployment", "multi-stage-build"],
+      "complexity": "moderate",
+      "languageNotes": "Uses Alpine-based Node 22 images with a two-stage pattern: 'builder' for compilation and 'runner' for the lean production runtime. Only built artifacts and production node_modules are carried forward."
+    },
+    {
+      "id": "service:Dockerfile:builder",
+      "type": "service",
+      "name": "builder",
+      "filePath": "Dockerfile",
+      "lineRange": [1, 7],
+      "summary": "Build stage that installs npm dependencies and compiles TypeScript source to JavaScript in /app/dist.",
+      "tags": ["containerization", "build-stage", "compilation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile:runner",
+      "type": "service",
+      "name": "runner",
+      "filePath": "Dockerfile",
+      "lineRange": [9, 16],
+      "summary": "Production runtime stage that copies compiled artifacts from the builder, sets NODE_ENV=production, and runs the application on port 3456.",
+      "tags": ["containerization", "runtime", "production"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:runner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:Dockerfile:runner",
+      "target": "service:Dockerfile:builder",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:src/index.ts",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "config:tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

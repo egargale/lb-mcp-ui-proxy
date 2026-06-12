@@ -1,0 +1,40 @@
+{
+  "projectRoot": "/home/enrico/orca/lb-mcp-ui-proxy",
+  "batchFiles": [
+    {
+      "path": "src/__tests__/market.test.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/index.ts",
+      "language": "typescript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/longbridge-client.ts",
+      "language": "typescript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/__tests__/market.test.ts": [
+      "src/ui/market.ts"
+    ],
+    "src/config.ts": [],
+    "src/index.ts": [
+      "src/config.ts",
+      "src/tools/register.ts"
+    ],
+    "src/longbridge-client.ts": []
+  }
+}

@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 34,
+  "totalBatches": 7,
+  "exportsByPath": {
+    ".understand-anything/.understandignore": [],
+    "src/__tests__/chart.test.ts": [],
+    "src/__tests__/dca.test.ts": [],
+    "src/__tests__/market.test.ts": [],
+    "src/__tests__/options.test.ts": [],
+    "src/__tests__/orders.test.ts": [],
+    "src/__tests__/portfolio.test.ts": [],
+    "src/__tests__/quotes.test.ts": [],
+    "src/__tests__/styles.test.ts": [],
+    "src/__tests__/utils.test.ts": [],
+    "src/config.ts": [
+      "loadConfig"
+    ],
+    "src/index.ts": [],
+    "src/longbridge-client.ts": [
+      "LongbridgeClient"
+    ],
+    "src/tools/register.ts": [
+      "registerTools"
+    ],
+    "src/ui/chart.ts": [
+      "renderChartView"
+    ],
+    "src/ui/dca.ts": [
+      "renderDcaPlans"
+    ],
+    "src/ui/market.ts": [
+      "renderMarketOverview"
+    ],
+    "src/ui/options.ts": [
+      "renderOptionChain",
+      "renderAlerts"
+    ],
+    "src/ui/orders.ts": [
+      "renderOrders",
+      "renderOrderForm",
+      "renderOrderConfirmation"
+    ],
+    "src/ui/portfolio.ts": [
+      "renderPortfolioDashboard"
+    ],
+    "src/ui/quotes.ts": [
+      "renderQuoteCard",
+      "renderSearchResults"
+    ],
+    "src/ui/styles.ts": [
+      "STYLES",
+      "htmlPage"
+    ],
+    "src/ui/utils.ts": [
+      "formatCurrency",
+      "formatNumber",
+      "formatPercent",
+      "pnlClass",
+      "arrow",
+      "truncate",
+      "escapeHtml"
+    ]
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "src/__tests__/market.test.ts",
+          "language": "typescript",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/config.ts",
+          "language": "typescript",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/index.ts",
+          "language": "typescript",
+          "sizeLines": 100,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/longbridge-client.ts",
+          "language": "typescript",
+          "sizeLines": 145,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/tools/register.ts",
+          "language": "typescript",
+          "sizeLines": 307,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/market.ts",
+          "language": "typescript",
+          "sizeLines": 163,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/__tests__/market.test.ts": [
+          "src/ui/market.ts"
+        ],
+        "src/config.ts": [],
+        "src/index.ts": [
+          "src/config.ts",
+          "src/tools/register.ts"
+        ],
+        "src/longbridge-client.ts": [],
+        "src/tools/register.ts": [
+          "src/longbridge-client.ts",
+          "src/ui/chart.ts",
+          "src/ui/dca.ts",
+          "src/ui/market.ts",
+          "src/ui/options.ts",
+          "src/ui/orders.ts",
+          "src/ui/portfolio.ts",
+          "src/ui/quotes.ts"
+        ],
+        "src/ui/market.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ]
+      },
+      "neighborMap": {
+        "src/tools/register.ts": [
+          {
+            "path": "src/ui/chart.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "renderChartView"
+            ]
+          },
+          {
+            "path": "src/ui/dca.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "renderDcaPlans"
+            ]
+          },
+          {
+            "path": "src/ui/options.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOptionChain",
+              "renderAlerts"
+            ]
+          },
+          {
+            "path": "src/ui/orders.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOrders",
+              "renderOrderForm",
+              "renderOrderConfirmation"
+            ]
+          },
+          {
+            "path": "src/ui/portfolio.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderPortfolioDashboard"
+            ]
+          },
+          {
+            "path": "src/ui/quotes.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderQuoteCard",
+              "renderSearchResults"
+            ]
+          }
+        ],
+        "src/ui/market.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "src/__tests__/chart.test.ts",
+          "language": "typescript",
+          "sizeLines": 36,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/utils.test.ts",
+          "language": "typescript",
+          "sizeLines": 166,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/chart.ts",
+          "language": "typescript",
+          "sizeLines": 194,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/utils.ts",
+          "language": "typescript",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/__tests__/chart.test.ts": [
+          "src/ui/chart.ts"
+        ],
+        "src/__tests__/utils.test.ts": [
+          "src/ui/utils.ts"
+        ],
+        "src/ui/chart.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ],
+        "src/ui/utils.ts": []
+      },
+      "neighborMap": {
+        "src/ui/chart.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ],
+        "src/ui/utils.ts": [
+          {
+            "path": "src/ui/dca.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "renderDcaPlans"
+            ]
+          },
+          {
+            "path": "src/ui/market.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "renderMarketOverview"
+            ]
+          },
+          {
+            "path": "src/ui/options.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOptionChain",
+              "renderAlerts"
+            ]
+          },
+          {
+            "path": "src/ui/orders.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOrders",
+              "renderOrderForm",
+              "renderOrderConfirmation"
+            ]
+          },
+          {
+            "path": "src/ui/portfolio.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderPortfolioDashboard"
+            ]
+          },
+          {
+            "path": "src/ui/quotes.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderQuoteCard",
+              "renderSearchResults"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "src/__tests__/dca.test.ts",
+          "language": "typescript",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/styles.test.ts",
+          "language": "typescript",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/dca.ts",
+          "language": "typescript",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/styles.ts",
+          "language": "typescript",
+          "sizeLines": 123,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/__tests__/dca.test.ts": [
+          "src/ui/dca.ts"
+        ],
+        "src/__tests__/styles.test.ts": [
+          "src/ui/styles.ts"
+        ],
+        "src/ui/dca.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ],
+        "src/ui/styles.ts": []
+      },
+      "neighborMap": {
+        "src/ui/dca.ts": [
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ],
+        "src/ui/styles.ts": [
+          {
+            "path": "src/ui/chart.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "renderChartView"
+            ]
+          },
+          {
+            "path": "src/ui/market.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "renderMarketOverview"
+            ]
+          },
+          {
+            "path": "src/ui/options.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOptionChain",
+              "renderAlerts"
+            ]
+          },
+          {
+            "path": "src/ui/orders.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderOrders",
+              "renderOrderForm",
+              "renderOrderConfirmation"
+            ]
+          },
+          {
+            "path": "src/ui/portfolio.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderPortfolioDashboard"
+            ]
+          },
+          {
+            "path": "src/ui/quotes.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "renderQuoteCard",
+              "renderSearchResults"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "Dockerfile",
+          "language": "dockerfile",
+          "sizeLines": 16,
+          "fileCategory": "infra"
+        }
+      ],
+      "batchImportData": {
+        "Dockerfile": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": ".env.example",
+          "language": "config",
+          "sizeLines": 15,
+          "fileCategory": "config"
+        },
+        {
+          "path": "AGENTS.md",
+          "language": "markdown",
+          "sizeLines": 13,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "CONTEXT.md",
+          "language": "markdown",
+          "sizeLines": 80,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 147,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "package.json",
+          "language": "json",
+          "sizeLines": 30,
+          "fileCategory": "config"
+        },
+        {
+          "path": "tsconfig.json",
+          "language": "json",
+          "sizeLines": 19,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        ".env.example": [],
+        "AGENTS.md": [],
+        "CONTEXT.md": [],
+        "README.md": [],
+        "package.json": [],
+        "tsconfig.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "docs/agents/domain.md",
+          "language": "markdown",
+          "sizeLines": 51,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/agents/issue-tracker.md",
+          "language": "markdown",
+          "sizeLines": 22,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/agents/triage-labels.md",
+          "language": "markdown",
+          "sizeLines": 15,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "docs/agents/domain.md": [],
+        "docs/agents/issue-tracker.md": [],
+        "docs/agents/triage-labels.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": ".claude/settings.json",
+          "language": "json",
+          "sizeLines": 5,
+          "fileCategory": "config"
+        },
+        {
+          "path": ".understand-anything/.understandignore",
+          "language": "unknown",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/options.test.ts",
+          "language": "typescript",
+          "sizeLines": 47,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/orders.test.ts",
+          "language": "typescript",
+          "sizeLines": 68,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/portfolio.test.ts",
+          "language": "typescript",
+          "sizeLines": 61,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/__tests__/quotes.test.ts",
+          "language": "typescript",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/options.ts",
+          "language": "typescript",
+          "sizeLines": 181,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/orders.ts",
+          "language": "typescript",
+          "sizeLines": 212,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/portfolio.ts",
+          "language": "typescript",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/ui/quotes.ts",
+          "language": "typescript",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".claude/settings.json": [],
+        ".understand-anything/.understandignore": [],
+        "src/__tests__/options.test.ts": [
+          "src/ui/options.ts"
+        ],
+        "src/__tests__/orders.test.ts": [
+          "src/ui/orders.ts"
+        ],
+        "src/__tests__/portfolio.test.ts": [
+          "src/ui/portfolio.ts"
+        ],
+        "src/__tests__/quotes.test.ts": [
+          "src/ui/quotes.ts"
+        ],
+        "src/ui/options.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ],
+        "src/ui/orders.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ],
+        "src/ui/portfolio.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ],
+        "src/ui/quotes.ts": [
+          "src/ui/styles.ts",
+          "src/ui/utils.ts"
+        ]
+      },
+      "neighborMap": {
+        "src/ui/options.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ],
+        "src/ui/orders.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ],
+        "src/ui/portfolio.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ],
+        "src/ui/quotes.ts": [
+          {
+            "path": "src/ui/styles.ts",
+            "batchIndex": 3,
+            "symbols": [
+              "STYLES",
+              "htmlPage"
+            ]
+          },
+          {
+            "path": "src/ui/utils.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "formatCurrency",
+              "formatNumber",
+              "formatPercent",
+              "pnlClass",
+              "arrow",
+              "truncate",
+              "escapeHtml"
+            ]
+          },
+          {
+            "path": "src/tools/register.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "registerTools"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
