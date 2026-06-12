@@ -1,0 +1,993 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "3c9d24cf0006bbc411d8613786e7e01a77011158",
+  "generatedAt": "2026-06-12T11:32:39.131Z",
+  "files": {
+    "src/index.ts": {
+      "filePath": "src/index.ts",
+      "contentHash": "4569ce721d3c94f3c516b8217ad9af9e0dd15cecfea5f805e6b8dc374ca1decd",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "express",
+          "specifiers": [
+            "express"
+          ]
+        },
+        {
+          "source": "cors",
+          "specifiers": [
+            "cors"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/server/mcp.js",
+          "specifiers": [
+            "McpServer"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/server/streamableHttp.js",
+          "specifiers": [
+            "StreamableHTTPServerTransport"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/types.js",
+          "specifiers": [
+            "isInitializeRequest"
+          ]
+        },
+        {
+          "source": "crypto",
+          "specifiers": [
+            "randomUUID"
+          ]
+        },
+        {
+          "source": "./config.js",
+          "specifiers": [
+            "loadConfig"
+          ]
+        },
+        {
+          "source": "./tools/register.js",
+          "specifiers": [
+            "registerTools"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "src/config.ts": {
+      "filePath": "src/config.ts",
+      "contentHash": "68d495696dfabf43f810e6e40691e1126f6b1cd2050ecc2e24a1b22cdba72170",
+      "functions": [
+        {
+          "name": "getEnv",
+          "params": [
+            "key",
+            "defaultValue"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "loadConfig",
+          "params": [],
+          "returnType": "Config",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "loadConfig"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "src/longbridge-client.ts": {
+      "filePath": "src/longbridge-client.ts",
+      "contentHash": "5f403e7c0c531c4dc29e9f7ba310aa2fdcdaf4a4909a9263c2049934b9fa8d46",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LongbridgeClient",
+          "methods": [
+            "constructor",
+            "connect",
+            "listTools",
+            "callTool",
+            "getTextContent",
+            "parseJsonResult",
+            "close",
+            "call"
+          ],
+          "properties": [
+            "mcpUrl",
+            "bearerToken",
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 133
+        }
+      ],
+      "imports": [
+        {
+          "source": "@modelcontextprotocol/sdk/client/index.js",
+          "specifiers": [
+            "Client"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/client/streamableHttp.js",
+          "specifiers": [
+            "StreamableHTTPClientTransport"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/types.js",
+          "specifiers": [
+            "CallToolResultSchema",
+            "ListToolsResultSchema"
+          ]
+        }
+      ],
+      "exports": [
+        "LongbridgeClient"
+      ],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "src/tools/register.ts": {
+      "filePath": "src/tools/register.ts",
+      "contentHash": "34d0c5dba3b10ba418f3f22a4f82402c2297ccd1bb37897d68f2ea3e719fe804",
+      "functions": [
+        {
+          "name": "registerTools",
+          "params": [
+            "server",
+            "longbridgeMcpUrl",
+            "longbridgeToken"
+          ],
+          "exported": true,
+          "lineCount": 289
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@modelcontextprotocol/sdk/server/mcp.js",
+          "specifiers": [
+            "McpServer"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "@mcp-ui/server",
+          "specifiers": [
+            "createUIResource"
+          ]
+        },
+        {
+          "source": "../longbridge-client.js",
+          "specifiers": [
+            "LongbridgeClient"
+          ]
+        },
+        {
+          "source": "../ui/quotes.js",
+          "specifiers": [
+            "renderQuoteCard",
+            "renderSearchResults"
+          ]
+        },
+        {
+          "source": "../ui/portfolio.js",
+          "specifiers": [
+            "renderPortfolioDashboard"
+          ]
+        },
+        {
+          "source": "../ui/chart.js",
+          "specifiers": [
+            "renderChartView"
+          ]
+        },
+        {
+          "source": "../ui/orders.js",
+          "specifiers": [
+            "renderOrders",
+            "renderOrderForm",
+            "renderOrderConfirmation"
+          ]
+        },
+        {
+          "source": "../ui/options.js",
+          "specifiers": [
+            "renderOptionChain",
+            "renderAlerts"
+          ]
+        },
+        {
+          "source": "../ui/dca.js",
+          "specifiers": [
+            "renderDcaPlans"
+          ]
+        },
+        {
+          "source": "../ui/market.js",
+          "specifiers": [
+            "renderMarketOverview"
+          ]
+        }
+      ],
+      "exports": [
+        "registerTools"
+      ],
+      "totalLines": 308,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/chart.ts": {
+      "filePath": "src/ui/chart.ts",
+      "contentHash": "dd99988b5a795a453aaf2b514c7632870e026f5c65a4acb7a1a4cfa4ed9c1f50",
+      "functions": [
+        {
+          "name": "renderChartView",
+          "params": [
+            "symbol",
+            "candles",
+            "period"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 176
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatNumber",
+            "formatPercent",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderChartView"
+      ],
+      "totalLines": 195,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/utils.ts": {
+      "filePath": "src/ui/utils.ts",
+      "contentHash": "494c43d1f714652db1f22df7157d8256c86ea175e3a33117b59b20b3ac9972c1",
+      "functions": [
+        {
+          "name": "formatCurrency",
+          "params": [
+            "val",
+            "decimals"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "formatNumber",
+          "params": [
+            "val"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "formatPercent",
+          "params": [
+            "val",
+            "decimals"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "pnlClass",
+          "params": [
+            "val"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "arrow",
+          "params": [
+            "val"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "truncate",
+          "params": [
+            "str",
+            "maxLen"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "str"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatCurrency",
+        "formatNumber",
+        "formatPercent",
+        "pnlClass",
+        "arrow",
+        "truncate",
+        "escapeHtml"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/dca.ts": {
+      "filePath": "src/ui/dca.ts",
+      "contentHash": "a9802fd79ae7f51e16ba365667b716442010835551847a6baa476712f7c9c215",
+      "functions": [
+        {
+          "name": "renderDcaPlans",
+          "params": [
+            "plans"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 59
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatNumber",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderDcaPlans"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/styles.ts": {
+      "filePath": "src/ui/styles.ts",
+      "contentHash": "95d7aec8eba3b50c5c6a8ee92481078fa929b147cb8c659bd797cf2e12ed1e2a",
+      "functions": [
+        {
+          "name": "htmlPage",
+          "params": [
+            "title",
+            "body"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "STYLES",
+        "htmlPage"
+      ],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/options.ts": {
+      "filePath": "src/ui/options.ts",
+      "contentHash": "c1f7c35a85e099a5b561f7c34eae37efc544e59e913014d8a1f52d04eccf5d44",
+      "functions": [
+        {
+          "name": "renderOptionChain",
+          "params": [
+            "symbol",
+            "options"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "renderOptionTable",
+          "params": [
+            "title",
+            "opts",
+            "badgeClass",
+            "isCall"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 47
+        },
+        {
+          "name": "renderAlerts",
+          "params": [
+            "alerts"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatPercent",
+            "pnlClass",
+            "arrow",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderOptionChain",
+        "renderAlerts"
+      ],
+      "totalLines": 182,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/orders.ts": {
+      "filePath": "src/ui/orders.ts",
+      "contentHash": "a1bcfb5b6ee6d79c73c874ab46b9708d21aa2e57da2e56f9aa257b1b8e6dfcd4",
+      "functions": [
+        {
+          "name": "renderOrders",
+          "params": [
+            "orders"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "renderOrderRow",
+          "params": [
+            "o"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "renderOrderForm",
+          "params": [
+            "defaults"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 88
+        },
+        {
+          "name": "renderOrderConfirmation",
+          "params": [
+            "result"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "truncateId",
+          "params": [
+            "id"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatPercent",
+            "pnlClass",
+            "arrow",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderOrders",
+        "renderOrderForm",
+        "renderOrderConfirmation"
+      ],
+      "totalLines": 213,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/portfolio.ts": {
+      "filePath": "src/ui/portfolio.ts",
+      "contentHash": "e5c65cd8371a7106ba5fa67f1900c1ae7175848fbd29dd37d010fc94ba9ddf57",
+      "functions": [
+        {
+          "name": "renderPortfolioDashboard",
+          "params": [
+            "data"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 89
+        },
+        {
+          "name": "renderPositionRow",
+          "params": [
+            "pos"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatPercent",
+            "pnlClass",
+            "arrow",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderPortfolioDashboard"
+      ],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/quotes.ts": {
+      "filePath": "src/ui/quotes.ts",
+      "contentHash": "431af34ff871a93d1a59e99b42214f1fe1fd627e6f604483f8a6dd67e88c21b7",
+      "functions": [
+        {
+          "name": "renderQuoteCard",
+          "params": [
+            "quote"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 80
+        },
+        {
+          "name": "renderSearchResults",
+          "params": [
+            "query",
+            "results"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 52
+        },
+        {
+          "name": "formatVolume",
+          "params": [
+            "v"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatPercent",
+            "arrow",
+            "pnlClass",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "renderQuoteCard",
+        "renderSearchResults"
+      ],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "src/ui/market.ts": {
+      "filePath": "src/ui/market.ts",
+      "contentHash": "e0b43859c2e39629f30fc4652342f7ac6a6409e66324b524cfd8a30723c48603",
+      "functions": [
+        {
+          "name": "renderMarketOverview",
+          "params": [
+            "data",
+            "market"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "renderStatusCard",
+          "params": [
+            "status"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "renderIndexRow",
+          "params": [
+            "idx"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "extractIndices",
+          "params": [
+            "data"
+          ],
+          "returnType": "MarketIndex[]",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "extractStatuses",
+          "params": [
+            "data"
+          ],
+          "returnType": "MarketStatus[]",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "isIndexLike",
+          "params": [
+            "item"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        },
+        {
+          "source": "./utils.js",
+          "specifiers": [
+            "escapeHtml",
+            "pnlClass",
+            "arrow",
+            "formatPercent"
+          ]
+        }
+      ],
+      "exports": [
+        "renderMarketOverview"
+      ],
+      "totalLines": 164,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/chart.test.ts": {
+      "filePath": "src/__tests__/chart.test.ts",
+      "contentHash": "88cff14f873852c7bfe71c7eb6b48fb567b2dd1c9f5d4db01e727cd0604a0f32",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/chart.js",
+          "specifiers": [
+            "renderChartView"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/utils.test.ts": {
+      "filePath": "src/__tests__/utils.test.ts",
+      "contentHash": "b9376434bcc8429a21fe8e54d4d73eac787bf3873046cddd93903eba15c36e73",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/utils.js",
+          "specifiers": [
+            "formatCurrency",
+            "formatNumber",
+            "formatPercent",
+            "pnlClass",
+            "arrow",
+            "truncate",
+            "escapeHtml"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 167,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/dca.test.ts": {
+      "filePath": "src/__tests__/dca.test.ts",
+      "contentHash": "32733b21e4db7054c17fdbae89ac88e7e2c9f6d34676fb1030b209ec48731b75",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/dca.js",
+          "specifiers": [
+            "renderDcaPlans"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/styles.test.ts": {
+      "filePath": "src/__tests__/styles.test.ts",
+      "contentHash": "af2235ea8c32b57ce60894c45b017461894e8a12dc9147a55a34d6921becc172",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/styles.js",
+          "specifiers": [
+            "htmlPage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/options.test.ts": {
+      "filePath": "src/__tests__/options.test.ts",
+      "contentHash": "ef4d2ad082d69a09717d09771735147ebdbb7eb1ff5307e82a9ed945661bfa19",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/options.js",
+          "specifiers": [
+            "renderOptionChain",
+            "renderAlerts"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/orders.test.ts": {
+      "filePath": "src/__tests__/orders.test.ts",
+      "contentHash": "5633121b42f32e9df7921ee0c84b50e71134c1e810f6064e57ac40f422cb410e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/orders.js",
+          "specifiers": [
+            "renderOrders",
+            "renderOrderForm",
+            "renderOrderConfirmation"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/portfolio.test.ts": {
+      "filePath": "src/__tests__/portfolio.test.ts",
+      "contentHash": "ef2e3a09d8a7bdabde7d90a5060cb66cd947407354d17601599ffb4795e65753",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/portfolio.js",
+          "specifiers": [
+            "renderPortfolioDashboard"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/quotes.test.ts": {
+      "filePath": "src/__tests__/quotes.test.ts",
+      "contentHash": "b0c048829d11dba01dd76ed0a1cfd4c63e6438b3d64d98336eb5792c600140ca",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/quotes.js",
+          "specifiers": [
+            "renderQuoteCard",
+            "renderSearchResults"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "src/__tests__/market.test.ts": {
+      "filePath": "src/__tests__/market.test.ts",
+      "contentHash": "e5757af6aa693d03820d764a7e7c82cedcc30aa0f258ac4ded1d31b5497e30df",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "it",
+            "expect"
+          ]
+        },
+        {
+          "source": "../ui/market.js",
+          "specifiers": [
+            "renderMarketOverview"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

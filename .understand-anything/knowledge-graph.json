@@ -1,0 +1,1982 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/__tests__/market.test.ts",
+      "type": "file",
+      "name": "market.test.ts",
+      "filePath": "src/__tests__/market.test.ts",
+      "summary": "Test suite for renderMarketOverview covering HTML output, market filtering, index rendering from arrays and nested data, market status cards, empty states, and HTML escaping.",
+      "tags": [
+        "test",
+        "market",
+        "rendering",
+        "vitest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/config.ts",
+      "type": "file",
+      "name": "config.ts",
+      "filePath": "src/config.ts",
+      "summary": "Loads application configuration from environment variables, including port, Longbridge MCP URL, auth token, and log level, with sensible defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/index.ts",
+      "summary": "Main entry point that bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session transport management and tool registration.",
+      "tags": [
+        "entry-point",
+        "server",
+        "mcp",
+        "express"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/longbridge-client.ts",
+      "type": "file",
+      "name": "longbridge-client.ts",
+      "filePath": "src/longbridge-client.ts",
+      "summary": "MCP client wrapper that connects to the Longbridge MCP server over Streamable HTTP with Bearer token auth, providing methods to list tools, call tools, and parse JSON results, plus a static one-shot call helper.",
+      "tags": [
+        "service",
+        "mcp",
+        "api-client",
+        "longbridge"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/config.ts:loadConfig",
+      "type": "function",
+      "name": "loadConfig",
+      "filePath": "src/config.ts",
+      "lineRange": [
+        12,
+        22
+      ],
+      "summary": "Reads environment variables (PORT, LONGBRIDGE_MCP_URL, LONGBRIDGE_TOKEN, LOG_LEVEL) and returns a typed Config object with defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "exported"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/config.ts:getEnv",
+      "type": "function",
+      "name": "getEnv",
+      "filePath": "src/config.ts",
+      "lineRange": [
+        8,
+        10
+      ],
+      "summary": "Helper that reads a process.env key with an optional default value, falling back to an empty string.",
+      "tags": [
+        "utility",
+        "environment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "class",
+      "name": "LongbridgeClient",
+      "filePath": "src/longbridge-client.ts",
+      "lineRange": [
+        13,
+        145
+      ],
+      "summary": "Lightweight MCP client that connects to the Longbridge server over Streamable HTTP with Bearer authentication. Provides connect, listTools, callTool, getTextContent, parseJsonResult, close methods, and a static call() one-shot helper.",
+      "tags": [
+        "service",
+        "mcp",
+        "api-client",
+        "exported"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/__tests__/chart.test.ts",
+      "type": "file",
+      "name": "chart.test.ts",
+      "filePath": "src/__tests__/chart.test.ts",
+      "summary": "Test suite for the chart view renderer, verifying HTML output structure, symbol/period display, stats conditional rendering, and HTML escaping in the chart heading.",
+      "tags": [
+        "test",
+        "ui-rendering",
+        "chart",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/utils.test.ts",
+      "type": "file",
+      "name": "utils.test.ts",
+      "filePath": "src/__tests__/utils.test.ts",
+      "summary": "Comprehensive test suite covering all seven utility functions: formatCurrency, formatNumber, formatPercent, pnlClass, arrow, truncate, and escapeHtml, with edge cases for null/undefined, string coercion, and special characters.",
+      "tags": [
+        "test",
+        "utility",
+        "formatting",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/chart.ts",
+      "type": "file",
+      "name": "chart.ts",
+      "filePath": "src/ui/chart.ts",
+      "summary": "Renders a full HTML page containing an interactive candlestick chart for a given stock symbol, including canvas-based drawing with volume bars, price grid, and optional stats panel (latest close, period high/low, average volume).",
+      "tags": [
+        "ui-rendering",
+        "chart",
+        "component",
+        "visualization",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses an inline IIFE script block to perform client-side canvas rendering with 2D context, including responsive resize handling and dynamic price axis formatting."
+    },
+    {
+      "id": "function:src/ui/chart.ts:renderChartView",
+      "type": "function",
+      "name": "renderChartView",
+      "filePath": "src/ui/chart.ts",
+      "lineRange": [
+        19,
+        194
+      ],
+      "summary": "Generates a complete HTML page with a candlestick chart for a given stock symbol and period. Includes inline JavaScript for canvas-based chart rendering with price grid lines, wicks, bodies, volume bars, and x-axis timestamp labels.",
+      "tags": [
+        "ui-rendering",
+        "chart",
+        "visualization",
+        "html-template"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/ui/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "src/ui/utils.ts",
+      "summary": "Shared utility module providing seven pure functions for formatting currency, numbers, and percentages, determining PnL direction, generating arrow indicators, truncating strings, and escaping HTML entities.",
+      "tags": [
+        "utility",
+        "formatting",
+        "shared",
+        "escape",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatCurrency",
+      "type": "function",
+      "name": "formatCurrency",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        6,
+        18
+      ],
+      "summary": "Formats a numeric value as a USD currency string with configurable decimal places, handling string coercion and null/undefined as zero.",
+      "tags": [
+        "utility",
+        "formatting",
+        "currency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatNumber",
+      "type": "function",
+      "name": "formatNumber",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        20,
+        23
+      ],
+      "summary": "Formats a numeric value with locale-aware thousand separators, coercing strings and defaulting null/undefined to zero.",
+      "tags": [
+        "utility",
+        "formatting",
+        "number"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:formatPercent",
+      "type": "function",
+      "name": "formatPercent",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        25,
+        31
+      ],
+      "summary": "Formats a numeric value as a percentage string with a leading plus sign for non-negative values and configurable decimal places.",
+      "tags": [
+        "utility",
+        "formatting",
+        "percentage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:pnlClass",
+      "type": "function",
+      "name": "pnlClass",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        33,
+        36
+      ],
+      "summary": "Returns a CSS class name ('up', 'down', or 'neutral') based on whether the numeric value is positive, negative, or zero.",
+      "tags": [
+        "utility",
+        "css-class",
+        "pnl"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:arrow",
+      "type": "function",
+      "name": "arrow",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        38,
+        41
+      ],
+      "summary": "Returns a directional arrow character (up triangle, down triangle, or dash) based on the sign of the numeric value.",
+      "tags": [
+        "utility",
+        "display",
+        "indicator"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:truncate",
+      "type": "function",
+      "name": "truncate",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        43,
+        45
+      ],
+      "summary": "Truncates a string to a maximum length, appending an ellipsis character when shortened.",
+      "tags": [
+        "utility",
+        "string",
+        "truncation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/utils.ts:escapeHtml",
+      "type": "function",
+      "name": "escapeHtml",
+      "filePath": "src/ui/utils.ts",
+      "lineRange": [
+        47,
+        53
+      ],
+      "summary": "Escapes HTML special characters (ampersand, angle brackets, double quotes) to prevent XSS in dynamically generated HTML output.",
+      "tags": [
+        "utility",
+        "security",
+        "escaping",
+        "xss-prevention"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/dca.test.ts",
+      "type": "file",
+      "name": "dca.test.ts",
+      "filePath": "src/__tests__/dca.test.ts",
+      "summary": "Test suite for the DCA plans renderer, verifying plan rendering with symbols/amounts, P&L color highlighting, next run dates, and alternative field name handling.",
+      "tags": [
+        "test",
+        "dca",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/styles.test.ts",
+      "type": "file",
+      "name": "styles.test.ts",
+      "filePath": "src/__tests__/styles.test.ts",
+      "summary": "Test suite for the shared styles module, verifying that htmlPage produces complete HTML documents with correct title, body content, and embedded CSS.",
+      "tags": [
+        "test",
+        "styles",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/dca.ts",
+      "type": "file",
+      "name": "dca.ts",
+      "filePath": "src/ui/dca.ts",
+      "summary": "Renders Dollar-Cost Averaging plan data as styled HTML cards, showing symbol, frequency, status, invested amount, current value, and P&L with color-coded indicators.",
+      "tags": [
+        "ui-rendering",
+        "service",
+        "dca",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/styles.ts",
+      "type": "file",
+      "name": "styles.ts",
+      "filePath": "src/ui/styles.ts",
+      "summary": "Defines shared CSS styles (dark theme with card, grid, badge, and button components) and the htmlPage wrapper function used by all UI renderers to produce complete HTML documents.",
+      "tags": [
+        "utility",
+        "styles",
+        "shared",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "function",
+      "name": "renderDcaPlans",
+      "filePath": "src/ui/dca.ts",
+      "lineRange": [
+        4,
+        62
+      ],
+      "summary": "Renders an array of DCA plan objects into styled HTML cards displaying symbol, frequency, status, investment amounts, and P&L with green/red color coding.",
+      "tags": [
+        "ui-rendering",
+        "dca",
+        "exported"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/styles.ts:htmlPage",
+      "type": "function",
+      "name": "htmlPage",
+      "filePath": "src/ui/styles.ts",
+      "lineRange": [
+        112,
+        123
+      ],
+      "summary": "Wraps a body HTML fragment into a complete HTML document with the shared STYLES CSS embedded and the given title.",
+      "tags": [
+        "utility",
+        "template",
+        "exported"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "Dockerfile",
+      "summary": "Multi-stage Docker build that compiles the TypeScript proxy application in a builder stage and produces a minimal Node.js production image exposing port 3456.",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "deployment",
+        "multi-stage-build"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses Alpine-based Node 22 images with a two-stage pattern: 'builder' for compilation and 'runner' for the lean production runtime. Only built artifacts and production node_modules are carried forward."
+    },
+    {
+      "id": "service:Dockerfile:builder",
+      "type": "service",
+      "name": "builder",
+      "filePath": "Dockerfile",
+      "lineRange": [
+        1,
+        7
+      ],
+      "summary": "Build stage that installs npm dependencies and compiles TypeScript source to JavaScript in /app/dist.",
+      "tags": [
+        "containerization",
+        "build-stage",
+        "compilation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:Dockerfile:runner",
+      "type": "service",
+      "name": "runner",
+      "filePath": "Dockerfile",
+      "lineRange": [
+        9,
+        16
+      ],
+      "summary": "Production runtime stage that copies compiled artifacts from the builder, sets NODE_ENV=production, and runs the application on port 3456.",
+      "tags": [
+        "containerization",
+        "runtime",
+        "production"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Template environment file defining four runtime variables for the proxy server: PORT, LONGBRIDGE_MCP_URL, LONGBRIDGE_TOKEN, and LOG_LEVEL.",
+      "tags": [
+        "configuration",
+        "environment",
+        "secrets-template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Brief agent skills configuration referencing the issue tracker, triage label vocabulary, and single-context domain docs setup used by CI/CD automation.",
+      "tags": [
+        "documentation",
+        "agent-configuration",
+        "development"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTEXT.md",
+      "type": "document",
+      "name": "CONTEXT.md",
+      "filePath": "CONTEXT.md",
+      "summary": "Comprehensive domain reference covering MCP protocol concepts, proxy architecture, tool naming conventions, data flow, session management, UI architecture, and a glossary of key terms for the project.",
+      "tags": [
+        "documentation",
+        "domain-language",
+        "architecture",
+        "glossary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Full project documentation including quick start guide, Docker setup, configuration reference, architecture diagram, tool catalog with parameter examples, API endpoint listing, and tech stack overview.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "getting-started"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/agents/domain.md",
+      "type": "document",
+      "name": "domain.md",
+      "filePath": "docs/agents/domain.md",
+      "summary": "Guides engineering skills on how to consume the repo's domain documentation, including reading CONTEXT.md, CONTEXT-MAP.md, and ADRs before exploring code. Defines glossary usage rules and ADR conflict-flagging conventions.",
+      "tags": [
+        "documentation",
+        "conventions",
+        "domain-language",
+        "agent-guidance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/agents/issue-tracker.md",
+      "type": "document",
+      "name": "issue-tracker.md",
+      "filePath": "docs/agents/issue-tracker.md",
+      "summary": "Documents the GitHub issue tracker conventions for this repo, providing CLI commands for creating, reading, listing, commenting on, and labeling issues via the gh CLI.",
+      "tags": [
+        "documentation",
+        "issue-tracker",
+        "github",
+        "agent-guidance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/agents/triage-labels.md",
+      "type": "document",
+      "name": "triage-labels.md",
+      "filePath": "docs/agents/triage-labels.md",
+      "summary": "Maps five canonical triage roles (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix) to the actual label strings used in the repo's GitHub issue tracker.",
+      "tags": [
+        "documentation",
+        "triage",
+        "labels",
+        "agent-guidance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.claude/settings.json",
+      "type": "config",
+      "name": "settings.json",
+      "filePath": ".claude/settings.json",
+      "summary": "Claude Code plugin configuration enabling the understand-anything plugin for codebase analysis.",
+      "tags": [
+        "configuration",
+        "plugin",
+        "development"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.understand-anything/.understandignore",
+      "type": "config",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "Ignore patterns file for the understand-anything analyzer, using .gitignore syntax to exclude files from codebase analysis.",
+      "tags": [
+        "configuration",
+        "analysis",
+        "ignore-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/options.test.ts",
+      "type": "file",
+      "name": "options.test.ts",
+      "filePath": "src/__tests__/options.test.ts",
+      "summary": "Test suite for the options UI module, verifying option chain rendering with call/put filtering and price alert display with active/triggered status counting.",
+      "tags": [
+        "test",
+        "options",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/orders.test.ts",
+      "type": "file",
+      "name": "orders.test.ts",
+      "filePath": "src/__tests__/orders.test.ts",
+      "summary": "Test suite for the orders UI module, covering order list rendering with side badges, order form with XSS escaping, and order confirmation display.",
+      "tags": [
+        "test",
+        "orders",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/portfolio.test.ts",
+      "type": "file",
+      "name": "portfolio.test.ts",
+      "filePath": "src/__tests__/portfolio.test.ts",
+      "summary": "Test suite for the portfolio dashboard UI, validating total value display, position table rendering, day P&L conditional display, and cash/buying power sections.",
+      "tags": [
+        "test",
+        "portfolio",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/__tests__/quotes.test.ts",
+      "type": "file",
+      "name": "quotes.test.ts",
+      "filePath": "src/__tests__/quotes.test.ts",
+      "summary": "Test suite for the quotes UI module, verifying quote card rendering with price/change display, amplitude bar conditional rendering, search results table, and HTML escaping.",
+      "tags": [
+        "test",
+        "quotes",
+        "ui-rendering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/options.ts",
+      "type": "file",
+      "name": "options.ts",
+      "filePath": "src/ui/options.ts",
+      "summary": "Options chain and price alert UI renderer producing interactive HTML pages with call/put tables, Greeks columns, and alert toggle switches.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderOptionChain",
+      "type": "function",
+      "name": "renderOptionChain",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        26,
+        57
+      ],
+      "summary": "Renders a full HTML page displaying call and put options for a symbol, filtering by option type and delegating to renderOptionTable for each side.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderOptionTable",
+      "type": "function",
+      "name": "renderOptionTable",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        59,
+        105
+      ],
+      "summary": "Renders an HTML table of option contracts showing expiry, strike, price, implied volatility, and Greeks for calls or puts.",
+      "tags": [
+        "ui-rendering",
+        "options",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/options.ts:renderAlerts",
+      "type": "function",
+      "name": "renderAlerts",
+      "filePath": "src/ui/options.ts",
+      "lineRange": [
+        120,
+        181
+      ],
+      "summary": "Renders an HTML page with a table of price alerts showing symbol, condition, threshold, current price, and interactive toggle switches for activation.",
+      "tags": [
+        "ui-rendering",
+        "alerts",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/orders.ts",
+      "type": "file",
+      "name": "orders.ts",
+      "filePath": "src/ui/orders.ts",
+      "summary": "Order management UI renderer generating HTML pages for order lists with status badges, a new order entry form, and order submission confirmation views.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "html-generator",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrders",
+      "type": "function",
+      "name": "renderOrders",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        25,
+        63
+      ],
+      "summary": "Renders an HTML page listing all orders in a table with color-coded side and status badges, delegating each row to renderOrderRow.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "function",
+      "name": "renderOrderRow",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        65,
+        95
+      ],
+      "summary": "Renders a single order table row with side badge, symbol, price, quantity, status badge, and truncated order ID.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "helper"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "function",
+      "name": "renderOrderForm",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        106,
+        193
+      ],
+      "summary": "Renders an interactive order entry form with symbol, side selector, order type, price, quantity inputs, and a submit button, all wrapped in styled HTML.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "form"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "function",
+      "name": "renderOrderConfirmation",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        195,
+        208
+      ],
+      "summary": "Renders a confirmation page showing the order ID and full JSON response after order submission.",
+      "tags": [
+        "ui-rendering",
+        "orders",
+        "confirmation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/ui/orders.ts:truncateId",
+      "type": "function",
+      "name": "truncateId",
+      "filePath": "src/ui/orders.ts",
+      "lineRange": [
+        210,
+        212
+      ],
+      "summary": "Truncates an order ID string to its first 8 characters for compact display in table rows.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/portfolio.ts",
+      "type": "file",
+      "name": "portfolio.ts",
+      "filePath": "src/ui/portfolio.ts",
+      "summary": "Portfolio dashboard UI renderer producing an HTML page with total value, P&L summary cards, cash/buying power, and a positions table with per-row P&L coloring.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "html-generator",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "function",
+      "name": "renderPortfolioDashboard",
+      "filePath": "src/ui/portfolio.ts",
+      "lineRange": [
+        39,
+        127
+      ],
+      "summary": "Renders the main portfolio dashboard with total market value, total/day P&L cards, cash and buying power stats, and a positions table.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "function",
+      "name": "renderPositionRow",
+      "filePath": "src/ui/portfolio.ts",
+      "lineRange": [
+        129,
+        150
+      ],
+      "summary": "Renders a single portfolio position row showing symbol, name, quantity, current price, market value, and P&L with color coding.",
+      "tags": [
+        "ui-rendering",
+        "portfolio",
+        "helper"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/ui/quotes.ts",
+      "type": "file",
+      "name": "quotes.ts",
+      "filePath": "src/ui/quotes.ts",
+      "summary": "Stock quote and search UI renderer generating HTML pages for real-time quote cards with price/change details and stock search result tables.",
+      "tags": [
+        "ui-rendering",
+        "quotes",
+        "html-generator",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "function",
+      "name": "renderQuoteCard",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        29,
+        108
+      ],
+      "summary": "Renders an HTML page displaying a real-time stock quote card with price, change, open/high/low/close, volume, turnover, and an optional amplitude bar.",
+      "tags": [
+        "ui-rendering",
+        "quotes",
+        "html-generator"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "function",
+      "name": "renderSearchResults",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        120,
+        171
+      ],
+      "summary": "Renders an HTML page with a table of stock search results showing symbol, name, exchange, and type, with an empty state when no results are found.",
+      "tags": [
+        "ui-rendering",
+        "search",
+        "html-generator"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/ui/quotes.ts:formatVolume",
+      "type": "function",
+      "name": "formatVolume",
+      "filePath": "src/ui/quotes.ts",
+      "lineRange": [
+        173,
+        178
+      ],
+      "summary": "Formats a volume number into a human-readable string with K/M/B suffixes for thousands, millions, and billions.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/ui/market.ts",
+      "type": "file",
+      "name": "market.ts",
+      "filePath": "src/ui/market.ts",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/tools/register.ts",
+      "type": "file",
+      "name": "register.ts",
+      "filePath": "src/tools/register.ts",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/tools/register.ts:registerTools",
+      "type": "function",
+      "name": "registerTools",
+      "filePath": "src/tools/register.ts",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:getEnv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/longbridge-client.ts",
+      "target": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/config.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/longbridge-client.ts",
+      "target": "class:src/longbridge-client.ts:LongbridgeClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/config.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "function:src/config.ts:loadConfig",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/config.ts:loadConfig",
+      "target": "function:src/config.ts:getEnv",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/__tests__/chart.test.ts",
+      "target": "file:src/ui/chart.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/__tests__/utils.test.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "function:src/ui/chart.ts:renderChartView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatPercent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:pnlClass",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:arrow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:truncate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:formatPercent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:pnlClass",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:arrow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:truncate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "function:src/ui/chart.ts:renderChartView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:escapeHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:formatCurrency",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/chart.ts:renderChartView",
+      "target": "function:src/ui/utils.ts:formatNumber",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/chart.ts",
+      "target": "file:src/__tests__/chart.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/ui/utils.ts",
+      "target": "file:src/__tests__/utils.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/dca.test.ts",
+      "target": "file:src/ui/dca.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/__tests__/styles.test.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "function:src/ui/dca.ts:renderDcaPlans",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/dca.ts:renderDcaPlans",
+      "target": "function:src/ui/styles.ts:htmlPage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/dca.ts",
+      "target": "file:src/__tests__/dca.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/ui/styles.ts",
+      "target": "file:src/__tests__/styles.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:builder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "service:Dockerfile:runner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:Dockerfile:runner",
+      "target": "service:Dockerfile:builder",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "file:src/index.ts",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:src/config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CONTEXT.md",
+      "target": "file:src/config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTEXT.md",
+      "target": "file:src/index.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTEXT.md",
+      "target": "file:src/longbridge-client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/index.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/agents/domain.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/agents/issue-tracker.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/agents/triage-labels.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/agents/domain.md",
+      "target": "document:CONTEXT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/agents/domain.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionChain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderAlerts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderOptionChain",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "function:src/ui/options.ts:renderAlerts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:truncateId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "function:src/ui/orders.ts:renderOrderConfirmation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:formatVolume",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderQuoteCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "function:src/ui/quotes.ts:renderSearchResults",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/__tests__/options.test.ts",
+      "target": "file:src/ui/options.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/options.ts",
+      "target": "file:src/__tests__/options.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/orders.test.ts",
+      "target": "file:src/ui/orders.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/orders.ts",
+      "target": "file:src/__tests__/orders.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/portfolio.test.ts",
+      "target": "file:src/ui/portfolio.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/portfolio.ts",
+      "target": "file:src/__tests__/portfolio.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/__tests__/quotes.test.ts",
+      "target": "file:src/ui/quotes.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/quotes.ts",
+      "target": "file:src/__tests__/quotes.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/ui/options.ts:renderOptionChain",
+      "target": "function:src/ui/options.ts:renderOptionTable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/orders.ts:renderOrders",
+      "target": "function:src/ui/orders.ts:renderOrderRow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/ui/portfolio.ts:renderPortfolioDashboard",
+      "target": "function:src/ui/portfolio.ts:renderPositionRow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/__tests__/market.test.ts",
+      "target": "file:src/ui/market.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/tools/register.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "function:src/tools/register.ts:registerTools",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "config:tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:Dockerfile",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/ui/market.ts",
+      "target": "file:src/__tests__/market.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "function:src/tools/register.ts:registerTools",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "function:src/tools/register.ts:registerTools",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/ui/market.ts",
+      "target": "file:src/ui/styles.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/ui/market.ts",
+      "target": "file:src/ui/utils.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/longbridge-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/chart.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/dca.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/market.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/options.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/orders.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/portfolio.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/tools/register.ts",
+      "target": "file:src/ui/quotes.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:entry",
+      "name": "Entry & Core",
+      "description": "Server bootstrap, environment configuration, and the Longbridge MCP client that connects the proxy to the upstream MCP server",
+      "nodeIds": [
+        "file:src/index.ts",
+        "file:src/config.ts",
+        "file:src/longbridge-client.ts"
+      ]
+    },
+    {
+      "id": "layer:api",
+      "name": "MCP Tool Registration",
+      "description": "Registers Longbridge MCP tools with the proxy server and wires each tool to its corresponding UI renderer",
+      "nodeIds": [
+        "file:src/tools/register.ts"
+      ]
+    },
+    {
+      "id": "layer:ui",
+      "name": "UI Rendering",
+      "description": "HTML view renderers that transform Longbridge API responses into styled, interactive financial dashboards covering charts, quotes, portfolio, orders, options, DCA plans, and market overview",
+      "nodeIds": [
+        "file:src/ui/chart.ts",
+        "file:src/ui/utils.ts",
+        "file:src/ui/dca.ts",
+        "file:src/ui/styles.ts",
+        "file:src/ui/options.ts",
+        "file:src/ui/orders.ts",
+        "file:src/ui/portfolio.ts",
+        "file:src/ui/quotes.ts",
+        "file:src/ui/market.ts"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Test Suite",
+      "description": "Vitest test suites covering each UI renderer and shared utility module, validating HTML output structure and formatting logic",
+      "nodeIds": [
+        "file:src/__tests__/chart.test.ts",
+        "file:src/__tests__/utils.test.ts",
+        "file:src/__tests__/dca.test.ts",
+        "file:src/__tests__/styles.test.ts",
+        "file:src/__tests__/options.test.ts",
+        "file:src/__tests__/orders.test.ts",
+        "file:src/__tests__/portfolio.test.ts",
+        "file:src/__tests__/quotes.test.ts",
+        "file:src/__tests__/market.test.ts"
+      ]
+    },
+    {
+      "id": "layer:infrastructure",
+      "name": "Infrastructure & Configuration",
+      "description": "Docker build stages for containerized deployment, TypeScript and Node project configuration, environment variable templates, and tooling settings",
+      "nodeIds": [
+        "service:Dockerfile",
+        "service:Dockerfile:builder",
+        "service:Dockerfile:runner",
+        "config:.env.example",
+        "config:tsconfig.json",
+        "config:package.json",
+        "config:.claude/settings.json",
+        "config:.understand-anything/.understandignore"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Project documentation including README, domain language reference, agent configuration, and agent guidance docs",
+      "nodeIds": [
+        "document:README.md",
+        "document:CONTEXT.md",
+        "document:AGENTS.md",
+        "document:docs/agents/domain.md",
+        "document:docs/agents/issue-tracker.md",
+        "document:docs/agents/triage-labels.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview",
+      "description": "The README introduces this project as an MCP proxy server that wraps the Longbridge OpenAPI MCP server and transforms its plain JSON responses into rich, interactive HTML dashboards.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Application Entry Point",
+      "description": "The main entry point bootstraps an Express HTTP server exposing a Streamable HTTP MCP endpoint at /mcp, with per-session client management.",
+      "nodeIds": [
+        "file:src/index.ts"
+      ],
+      "languageLesson": "The MCP Streamable HTTP transport allows servers to expose tools over standard HTTP POST endpoints, making them consumable by any MCP-compatible client."
+    },
+    {
+      "order": 3,
+      "title": "Configuration and Environment",
+      "description": "The config module loads all runtime settings from environment variables. The .env.example template documents the four required variables.",
+      "nodeIds": [
+        "file:src/config.ts",
+        "config:.env.example"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Longbridge MCP Client",
+      "description": "The LongbridgeClient wraps the upstream Longbridge MCP server connection using Streamable HTTP with Bearer token authentication. Every piece of market data flows through this client.",
+      "nodeIds": [
+        "file:src/longbridge-client.ts"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Tool Registration Hub",
+      "description": "The tool registration module imports the client and all seven UI renderer modules, pairing each Longbridge API call with its corresponding HTML renderer.",
+      "nodeIds": [
+        "file:src/tools/register.ts"
+      ],
+      "languageLesson": "The fan-out pattern -- one module importing many others to compose behavior -- is a common orchestration pattern for dependency injection."
+    },
+    {
+      "order": 6,
+      "title": "Shared UI Utilities and Styles",
+      "description": "utils.ts provides formatting functions for currency, numbers, and HTML helpers. styles.ts provides shared CSS and layout primitives used across every dashboard.",
+      "nodeIds": [
+        "file:src/ui/utils.ts",
+        "file:src/ui/styles.ts"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Chart and Quote Renderers",
+      "description": "The chart renderer produces candlestick charts. The quotes renderer generates stock quote cards. Together they demonstrate the core rendering pattern.",
+      "nodeIds": [
+        "file:src/ui/chart.ts",
+        "file:src/ui/quotes.ts"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Portfolio and Orders Renderers",
+      "description": "Portfolio dashboard with P&L summary cards. Orders renderer with order list views and new order forms.",
+      "nodeIds": [
+        "file:src/ui/portfolio.ts",
+        "file:src/ui/orders.ts"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Options, Market, and DCA Renderers",
+      "description": "Option chains with Greeks, market overview dashboards, and DCA plan visualizations.",
+      "nodeIds": [
+        "file:src/ui/options.ts",
+        "file:src/ui/market.ts",
+        "file:src/ui/dca.ts"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Domain Context and Architecture",
+      "description": "CONTEXT.md is the domain reference. AGENTS.md defines engineering conventions. Together they explain the design decisions.",
+      "nodeIds": [
+        "document:CONTEXT.md",
+        "document:AGENTS.md"
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Containerization and Deployment",
+      "description": "Multi-stage Docker build: builder compiles TypeScript, runner produces a minimal production image.",
+      "nodeIds": [
+        "service:Dockerfile"
+      ],
+      "languageLesson": "Multi-stage Docker builds use separate FROM statements for build and runtime, typically reducing image size by 50-80%."
+    },
+    {
+      "order": 12,
+      "title": "Test Suite",
+      "description": "82 tests across all modules -- one test file per renderer, plus dedicated tests for shared utils and styles.",
+      "nodeIds": [
+        "file:src/__tests__/utils.test.ts",
+        "file:src/__tests__/chart.test.ts",
+        "file:src/__tests__/portfolio.test.ts",
+        "file:src/__tests__/orders.test.ts"
+      ]
+    }
+  ],
+  "project": {
+    "name": "lb-mcp-ui-proxy",
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [
+      "Express",
+      "Vitest",
+      "Docker",
+      "Zod"
+    ],
+    "description": "MCP-UI Wrapper Proxy for Longbridge - turns plain JSON responses into interactive HTML UIs",
+    "analyzedAt": "2026-06-12T11:20:00Z",
+    "gitCommitHash": "3c9d24cf0006bbc411d8613786e7e01a77011158"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "name": "lb-mcp-ui-proxy",
+  "description": "MCP-UI Wrapper Proxy for Longbridge - turns plain JSON responses into interactive HTML UIs",
+  "languages": [
+    "config",
+    "dockerfile",
+    "json",
+    "markdown",
+    "typescript",
+    "unknown"
+  ],
+  "frameworks": [
+    "Express",
+    "Vitest",
+    "Docker",
+    "Zod"
+  ],
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".env.example",
+      "language": "config",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 13,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 80,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 16,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "docs/agents/domain.md",
+      "language": "markdown",
+      "sizeLines": 51,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/agents/issue-tracker.md",
+      "language": "markdown",
+      "sizeLines": 22,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/agents/triage-labels.md",
+      "language": "markdown",
+      "sizeLines": 15,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 30,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 147,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "src/__tests__/chart.test.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/dca.test.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/market.test.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/options.test.ts",
+      "language": "typescript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/orders.test.ts",
+      "language": "typescript",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/portfolio.test.ts",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/quotes.test.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/styles.test.ts",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/__tests__/utils.test.ts",
+      "language": "typescript",
+      "sizeLines": 166,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/index.ts",
+      "language": "typescript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/longbridge-client.ts",
+      "language": "typescript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/tools/register.ts",
+      "language": "typescript",
+      "sizeLines": 307,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/chart.ts",
+      "language": "typescript",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/dca.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/market.ts",
+      "language": "typescript",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/options.ts",
+      "language": "typescript",
+      "sizeLines": 181,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/orders.ts",
+      "language": "typescript",
+      "sizeLines": 212,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/portfolio.ts",
+      "language": "typescript",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/quotes.ts",
+      "language": "typescript",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/styles.ts",
+      "language": "typescript",
+      "sizeLines": 123,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/ui/utils.ts",
+      "language": "typescript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "sizeLines": 19,
+      "fileCategory": "config"
+    }
+  ],
+  "totalFiles": 34,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "moderate",
+  "importMap": {
+    ".claude/settings.json": [],
+    ".env.example": [],
+    ".understand-anything/.understandignore": [],
+    "AGENTS.md": [],
+    "CONTEXT.md": [],
+    "Dockerfile": [],
+    "docs/agents/domain.md": [],
+    "docs/agents/issue-tracker.md": [],
+    "docs/agents/triage-labels.md": [],
+    "package.json": [],
+    "README.md": [],
+    "src/__tests__/chart.test.ts": [
+      "src/ui/chart.ts"
+    ],
+    "src/__tests__/dca.test.ts": [
+      "src/ui/dca.ts"
+    ],
+    "src/__tests__/market.test.ts": [
+      "src/ui/market.ts"
+    ],
+    "src/__tests__/options.test.ts": [
+      "src/ui/options.ts"
+    ],
+    "src/__tests__/orders.test.ts": [
+      "src/ui/orders.ts"
+    ],
+    "src/__tests__/portfolio.test.ts": [
+      "src/ui/portfolio.ts"
+    ],
+    "src/__tests__/quotes.test.ts": [
+      "src/ui/quotes.ts"
+    ],
+    "src/__tests__/styles.test.ts": [
+      "src/ui/styles.ts"
+    ],
+    "src/__tests__/utils.test.ts": [
+      "src/ui/utils.ts"
+    ],
+    "src/config.ts": [],
+    "src/index.ts": [
+      "src/config.ts",
+      "src/tools/register.ts"
+    ],
+    "src/longbridge-client.ts": [],
+    "src/tools/register.ts": [
+      "src/longbridge-client.ts",
+      "src/ui/chart.ts",
+      "src/ui/dca.ts",
+      "src/ui/market.ts",
+      "src/ui/options.ts",
+      "src/ui/orders.ts",
+      "src/ui/portfolio.ts",
+      "src/ui/quotes.ts"
+    ],
+    "src/ui/chart.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/dca.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/market.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/options.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/orders.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/portfolio.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/quotes.ts": [
+      "src/ui/styles.ts",
+      "src/ui/utils.ts"
+    ],
+    "src/ui/styles.ts": [],
+    "src/ui/utils.ts": [],
+    "tsconfig.json": []
+  }
+}
