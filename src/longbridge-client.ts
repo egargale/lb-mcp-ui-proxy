@@ -113,33 +113,4 @@ export class LongbridgeClient {
 	async close(): Promise<void> {
 		await this.client.close();
 	}
-
-	/**
-	 * One-shot backend call. Creates a client, connects, calls the tool,
-	 * parses the JSON result, and closes the connection.
-	 *
-	 * This is the deep interface: callers see one method instead of
-	 * connect → callTool → parseJsonResult → close.
-	 * Throws on MCP-level errors (isError: true).
-	 */
-	static async call(
-		mcpUrl: string,
-		bearerToken: string,
-		toolName: string,
-		args: Record<string, unknown>,
-	): Promise<unknown> {
-		const client = new LongbridgeClient(mcpUrl, bearerToken);
-		try {
-			await client.connect();
-			const result = await client.callTool(toolName, args);
-			if (result.isError) {
-				throw new Error(
-					`Longbridge "${toolName}" failed: ${client.getTextContent(result)}`,
-				);
-			}
-			return client.parseJsonResult(result);
-		} finally {
-			await client.close();
-		}
-	}
 }

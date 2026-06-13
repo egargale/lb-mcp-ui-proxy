@@ -16,21 +16,24 @@ Domain language and concepts for the **lb-mcp-ui-proxy** project.
 
 - **Proxy tools** (exposed to the MCP host) are prefixed with `lb_`: `lb_quote`, `lb_chart`, `lb_orders`, etc.
 - **Backend tools** (called on Longbridge) use snake_case without prefix: `get_quote`, `get_candlesticks`, `get_orders`, etc.
-- The mapping is defined in `src/tools/register.ts` — each proxy tool knows which backend tool to call.
+- The mapping is defined in `src/tools/register.ts` — simple tools use the `proxyTool()` factory (a declarative descriptor), while deviating tools (multi-backend, conditional paths, empty-check bypasses) are hand-written.
 
 ## Data flow
 
 1. **Host → Proxy:** MCP host calls an `lb_*` tool via Streamable HTTP `POST /mcp`.
-2. **Proxy → Longbridge:** `LongbridgeClient` opens a new MCP session to `LONGBRIDGE_MCP_URL`, authenticates with `Bearer LONGBRIDGE_TOKEN`, and calls the corresponding backend tool.
+2. **Proxy → Longbridge:** `LongbridgePool.call()` checks out a `LongbridgeClient` from the shared pool (creating one lazily if needed), and calls the corresponding backend tool.
 3. **Transform:** The proxy parses the JSON text response from Longbridge and passes it to the matching UI renderer function.
 4. **Renderer → HTML:** A `render*()` function in `src/ui/` builds a self-contained HTML page using the shared `STYLES` CSS and `htmlPage()` wrapper.
 5. **Proxy → Host:** The HTML is wrapped in a `ui://` resource via `createUIResource()` and returned to the host for rendering.
 
 ## Session management
 
-- The proxy creates a **new** `LongbridgeClient` (and thus a new MCP session to Longbridge) for every tool call. Connections are closed in `finally` blocks.
+- The proxy uses a shared `LongbridgePool` that manages a pool of `LongbridgeClient` instances. Connections are created lazily, reused across tool calls, and evicted after an idle timeout (default 30s).
+- On connection errors (`ECONNREFUSED`, `ECONNRESET`, etc.), the pool discards the broken client, creates a fresh one, and retries the call once.
+- The pool caps active connections (default 10) and fails fast when exhausted.
 - On the host-facing side, the proxy maintains session state via `StreamableHTTPServerTransport` with UUID-based session IDs stored in an in-memory `Map`.
-- Each host session gets its own `McpServer` instance with all 11 tools registered.
+- Each host session gets its own `McpServer` instance with all 11 tools registered, all sharing the same pool.
+- The pool is closed gracefully on `SIGTERM`/`SIGINT`.
 
 ## UI architecture
 
@@ -53,11 +56,12 @@ All configuration is via environment variables (see `src/config.ts`):
 
 ```
 src/
-├── index.ts               # Server entry, Express setup, MCP endpoint
+├── index.ts               # Server entry, Express setup, MCP endpoint, pool lifecycle
 ├── config.ts              # Config loader (env vars → typed Config)
 ├── longbridge-client.ts   # MCP client for Longbridge backend
+├── longbridge-pool.ts     # Connection pool (lazy, reuse, auto-reconnect, idle eviction)
 ├── tools/
-│   └── register.ts        # All 11 tool definitions and their handlers
+│   └── register.ts        # proxyTool() factory + 11 tool definitions (7 factory, 3 deviators)
 └── ui/
     ├── styles.ts           # CSS, HTML wrapper, format helpers
     ├── quotes.ts           # lb_quote, lb_search renderers
@@ -77,4 +81,5 @@ src/
 | UI resource | A `ui://` HTML document returned to the host |
 | Renderer | A `render*()` function that turns JSON data into HTML |
 | Session | A Streamable HTTP session between host and proxy, tracked by UUID |
-| Client | A `LongbridgeClient` instance — one per tool call, opened and closed within the handler |
+| Pool | A `LongbridgePool` instance — shared across all sessions, manages client lifecycle |
+| Client | A `LongbridgeClient` instance — created lazily by the pool, reused across calls, evicted when idle |

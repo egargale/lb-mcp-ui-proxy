@@ -5,10 +5,17 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { randomUUID } from "crypto";
 import { loadConfig } from "./config.js";
+import { LongbridgePool } from "./longbridge-pool.js";
 import { registerTools } from "./tools/register.js";
 
 // ── Load configuration ─────────────────────────────────────
 const config = loadConfig();
+
+// ── Shared Longbridge connection pool ───────────────────────
+const pool = new LongbridgePool({
+	mcpUrl: config.longbridgeMcpUrl,
+	bearerToken: config.longbridgeToken,
+});
 
 // ── Session transport store ─────────────────────────────────
 const transports = new Map<string, StreamableHTTPServerTransport>();
@@ -61,8 +68,8 @@ app.post("/mcp", async (req, res) => {
 			version: "0.1.0",
 		});
 
-		// Register all UI-enhanced tools
-		registerTools(server, config.longbridgeMcpUrl, config.longbridgeToken);
+		// Register all UI-enhanced tools (shared pool)
+		registerTools(server, pool);
 
 		// Connect the server to this session's transport
 		await server.connect(transport);
@@ -77,6 +84,18 @@ app.post("/mcp", async (req, res) => {
 
 	// Forward the incoming request to the transport for handling
 	await transport.handleRequest(req, res, req.body);
+});
+
+// ── Graceful shutdown ───────────────────────────────────────
+process.on("SIGTERM", async () => {
+	console.log("[Server] SIGTERM received, closing pool…");
+	await pool.close();
+	process.exit(0);
+});
+process.on("SIGINT", async () => {
+	console.log("[Server] SIGINT received, closing pool…");
+	await pool.close();
+	process.exit(0);
 });
 
 // ── Start server ────────────────────────────────────────────
